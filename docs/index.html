@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DREAMBED: a testbed for distributed additive manufacturing</title>
+<meta name="description" content="Open, reproducible testbed that puts four New Mexico campuses, 35 emulated machines and a real network stack on one Linux host.">
+<style>
+:root{--ink:#1d2329;--soft:#59636e;--line:#dfe4ea;--blue:#1f5fa8;--bg:#f6f8fb}
+*{box-sizing:border-box}body{margin:0;font:17px/1.6 system-ui,"Segoe UI",sans-serif;color:var(--ink);background:#fff}
+.w{max-width:1000px;margin:auto;padding:0 20px}header{background:var(--bg);border-bottom:1px solid var(--line);padding:56px 0 44px}
+h1{font-size:44px;margin:0 0 8px;line-height:1.1}h2{font-size:26px;margin:52px 0 12px}p{max-width:720px}.lead{font-size:20px;margin:0 0 22px}
+a{color:var(--blue)}.b{display:inline-block;padding:9px 18px;border-radius:6px;border:1px solid var(--blue);text-decoration:none;margin:0 8px 8px 0}.b.p{background:var(--blue);color:#fff}
+img{max-width:100%;height:auto;display:block}figure{margin:20px 0}figcaption{color:var(--soft);font-size:15px;margin-top:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;align-items:center}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px}th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--soft);font-weight:600}
+pre{background:#10151b;color:#e8edf3;padding:16px 18px;border-radius:6px;overflow-x:auto;font-size:14.5px;line-height:1.55}
+.note{border:1px solid var(--line);border-radius:6px;padding:14px 18px;background:var(--bg);max-width:none}footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0;color:var(--soft);font-size:15px}
+@media(max-width:760px){.two{grid-template-columns:1fr}h1{font-size:36px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>DREAMBED</h1>
+<p class="lead">An open testbed for additive manufacturing that is spread over several sites. Four New Mexico campuses, 35 emulated machines and sensors, and a real network stack, on one Linux computer.</p>
+<a class="b p" href="https://github.com/petro-tshakwanda/dreambed">Code on GitHub</a><a class="b" href="https://github.com/petro-tshakwanda/dreambed/blob/main/docs/GUIDE.md">Step-by-step guide</a>
+</div></header>
+<main class="w">
+<h2>What it does</h2>
+<div class="two">
+<figure><img src="map.png" alt="Map of New Mexico with the four campuses, their terrestrial links through Albuquerque and satellite backup links"></figure>
+<div><p>An order travels the whole way from a signed request to a measured and certified part. Printers, mills, furnaces, robots and measuring machines are emulated behind their own protocols: OctoPrint, MTConnect, Modbus, OPC UA and MQTT.</p>
+<p>Any element can be cut, slowed down or attacked while production runs, and every mechanism can be compared with an established alternative.</p></div>
+</div>
+<p class="note"><strong>What is real and what is not.</strong> Routing, encryption, switching, protocols, consensus and learning run as they would in the field. Wide-area links and machine physics are emulated, with link values assumed from distances and published measurements. No result here comes from a physical machine or a campus network.</p>
+<h2>Architecture</h2>
+<figure><img src="architecture.png" alt="Architecture: cloud tier, two underlays, and per campus a gateway, a switch with controller, an edge node and machines"><figcaption>Safety functions run at the campus edge and do not depend on the cloud.</figcaption></figure>
+<h2>Selected results</h2>
+<div class="t"><table>
+<tr><th>Situation</th><th>Established method</th><th>DREAMBED</th></tr>
+<tr><td>A link is cut</td><td>0.19 s outage (OSPF with BFD)</td><td>0.19 s, no advantage</td></tr>
+<tr><td>A link loses 10% of its packets</td><td>10.1% lost (tuned OSPF with BFD)</td><td>1.3% lost</td></tr>
+<tr><td>Command delay on a saturated link, 99th percentile</td><td>37.6 ms (one queue)</td><td>9.3 ms (slices)</td></tr>
+<tr><td>The central campus is cut off</td><td>Central ledger stops</td><td>Campus ledger continues at a lower rate</td></tr>
+</table></div>
+<p>Medians of repeated trials on one two-core virtual machine. Raw data and the analysis script are in the repository.</p>
+<h2>Try it</h2>
+<p>You need Ubuntu 24.04, two processor cores, 8 GB of memory and root access. A virtual machine is fine.</p>
+<pre>git clone https://github.com/petro-tshakwanda/dreambed.git
+cd dreambed
+sudo scripts/setup_host.sh
+source .venv/bin/activate
+sudo -E env PATH=$PATH dreambed up
+sudo -E env PATH=$PATH dreambed order --finish
+sudo -E env PATH=$PATH dreambed down</pre>
+<figure><img src="dashboard.png" alt="Dashboard with the state of all machines per campus and a table of ten orders"><figcaption>The dashboard during ten concurrent orders.</figcaption></figure>
+<h2>Build on it</h2>
+<p>New machines, campuses, attacks, routing designs and learning methods are added with a class or function and a line of configuration. See <a href="https://github.com/petro-tshakwanda/dreambed/blob/main/docs/EXTENDING.md">Extending</a>, <a href="https://github.com/petro-tshakwanda/dreambed/blob/main/docs/HARDWARE.md">Attaching real machines</a> and <a href="https://github.com/petro-tshakwanda/dreambed/blob/main/docs/STATUS.md">What is implemented, and what is not</a>.</p>
+<h2>Cite</h2>
+<p>Until the paper is published, please cite the software using <a href="https://github.com/petro-tshakwanda/dreambed/blob/main/CITATION.cff">CITATION.cff</a>.</p>
+</main>
+<footer><div class="w">Supported by the U.S. National Science Foundation under award OIA-2417062. Opinions, findings and conclusions are those of the authors and do not necessarily reflect the views of the National Science Foundation. Apache-2.0 license.</div></footer>
+</body></html>

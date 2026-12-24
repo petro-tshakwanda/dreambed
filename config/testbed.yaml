@@ -1,0 +1,101 @@
+# DREAMBED testbed description. Everything the emulation builds is derived from this file.
+name: dreambed
+runtime_dir: /run/dreambed
+time_scale: 60            # emulated machine seconds per wall-clock second (process physics only, never the network)
+
+# ---------------------------------------------------------------- sites ----
+# id is also the site octet: site LAN = 10.<id>.0.0/16
+sites:
+  unm:  {id: 1, name: University of New Mexico,         city: Albuquerque, lat: 35.084, lon: -106.620, region: north}
+  nmsu: {id: 2, name: New Mexico State University,      city: Las Cruces,  lat: 32.283, lon: -106.748, region: south}
+  nmt:  {id: 3, name: New Mexico Tech,                  city: Socorro,     lat: 34.066, lon: -106.905, region: south}
+  ntu:  {id: 4, name: Navajo Technical University,      city: Crownpoint,  lat: 35.688, lon: -108.151, region: north}
+cloud_site: unm           # hosts the cloud tier (MaaS, aggregation, global twin)
+
+# ------------------------------------------------------------- underlays ----
+# Delay of a terrestrial access link = great-circle distance to the hub x route_factor x 5 us/km + equipment_ms.
+# Rates are the share contracted to the project, NOT the campus uplink. They are emulation inputs: replace them
+# with measured values (docs/DISTRIBUTED_DEPLOYMENT.md, step 5) once the campuses are connected.
+underlays:
+  re:                     # u1: research-and-education terrestrial network through the Albuquerque GigaPoP
+    id: 1
+    hub: {name: abqg, lat: 35.085, lon: -106.650}
+    route_factor: 1.5
+    equipment_ms: 0.15
+    rate_mbit: 50
+    jitter_ms: 0.10
+    loss: 0.0
+    buf_ms: 100
+    site: {ntu: {route_factor: 1.7, jitter_ms: 0.4, loss: 0.0002}}      # microwave plus fibre out of Crownpoint
+  ntn:                    # u2: non-terrestrial (LEO) backup, one terminal per campus
+    id: 2
+    hub: {name: leo}
+    delay_ms: 11          # terminal -> satellite -> ground, one way per access leg
+    rate_mbit: 20
+    jitter_ms: 3
+    loss: 0.002
+    burst: 3
+    buf_ms: 150
+
+# ---------------------------------------------------------------- slices ----
+# share: guaranteed share of the shaped access rate, ceil: maximum share, prio: 0 is served first
+slices:
+  control:   {id: 1, dscp: 46, prio: 0, share: 0.20, ceil: 1.0, class: URLLC, use: "commands, interlocks, probes, consensus votes"}
+  telemetry: {id: 2, dscp: 18, prio: 1, share: 0.15, ceil: 1.0, class: mMTC,  use: "sensor data, twin synchronisation"}
+  media:     {id: 3, dscp: 34, prio: 2, share: 0.55, ceil: 1.0, class: eMBB,  use: "layer images, G-code, model updates"}
+  best:      {id: 4, dscp: 0,  prio: 3, share: 0.10, ceil: 1.0, class: BE,    use: "everything unclassified"}
+shaped_fraction: {re: 0.88, ntn: 0.85}   # HTB rate / access rate, below 1 so that the queue forms where it is scheduled
+
+# ------------------------------------------------------------ interconnect ----
+fabric:
+  mode: dream             # dream | hub | mesh | ospf | ospf-bfd | ospf-tuned
+  probe_ms: 50
+  dead_probes: 3
+  gray_loss: 0.05         # path loss above which control and telemetry leave a path that is still up
+  hysteresis: 0.25
+  holddown_s: 3
+  relay: true
+
+# --------------------------------------------------------------- devices ----
+# addr is 10.<site>.1.<n>. 'model' selects an emulator profile; 'adapter: octoprint' plus 'url' points the same twin
+# at a physical printer (docs/HARDWARE.md). Inventories are representative: edit them to match each laboratory.
+devices:
+  nmsu:
+    - {name: nmsu-prusa-xl,  kind: printer, model: prusa-xl,  n: 1}
+    - {name: nmsu-hyrel,     kind: printer, model: hyrel,     n: 2}
+    - {name: nmsu-ender3,    kind: printer, model: ender3,    n: 3}
+    - {name: nmsu-cam,       kind: camera,  watch: [nmsu-prusa-xl, nmsu-hyrel, nmsu-ender3], n: 11}
+    - {name: nmsu-power,     kind: power,   watch: [nmsu-prusa-xl, nmsu-hyrel, nmsu-ender3], n: 12}
+    - {name: nmsu-cnc,       kind: cnc,     n: 21}
+    - {name: nmsu-furnace,   kind: plc,     n: 22}
+    - {name: nmsu-robot,     kind: robot,   n: 23}
+    - {name: nmsu-agv,       kind: agv,     n: 24}
+    - {name: nmsu-cmm,       kind: cmm,     n: 25}
+    - {name: nmsu-env,       kind: env,     n: 31}
+  unm:
+    - {name: unm-ender3,     kind: printer, model: ender3,    n: 1}
+    - {name: unm-x1c,        kind: printer, model: bambu-x1c, n: 2}
+    - {name: unm-cam,        kind: camera,  watch: [unm-ender3, unm-x1c], n: 11}
+    - {name: unm-power,      kind: power,   watch: [unm-ender3, unm-x1c], n: 12}
+    - {name: unm-robot,      kind: robot,   n: 23}
+    - {name: unm-cmm,        kind: cmm,     n: 25}
+    - {name: unm-env,        kind: env,     n: 31}
+  nmt:
+    - {name: nmt-k1,         kind: printer, model: creality-k1, n: 1}
+    - {name: nmt-ender3,     kind: printer, model: ender3,    n: 2}
+    - {name: nmt-cam,        kind: camera,  watch: [nmt-k1, nmt-ender3], n: 11}
+    - {name: nmt-power,      kind: power,   watch: [nmt-k1, nmt-ender3], n: 12}
+    - {name: nmt-robot,      kind: robot,   n: 23}
+    - {name: nmt-cmm,        kind: cmm,     n: 25}
+    - {name: nmt-env,        kind: env,     n: 31}
+  ntu:
+    - {name: ntu-prusa-xl,   kind: printer, model: prusa-xl,  n: 1}
+    - {name: ntu-lpbf,       kind: lpbf,    n: 2}
+    - {name: ntu-cam,        kind: camera,  watch: [ntu-prusa-xl], n: 11}
+    - {name: ntu-power,      kind: power,   watch: [ntu-prusa-xl], n: 12}
+    - {name: ntu-cnc,        kind: cnc,     n: 21}
+    - {name: ntu-furnace,    kind: plc,     n: 22}
+    - {name: ntu-robot,      kind: robot,   n: 23}
+    - {name: ntu-agv,        kind: agv,     n: 24}
+    - {name: ntu-cmm,        kind: cmm,     n: 25}
+    - {name: ntu-env,        kind: env,     n: 31}

@@ -1,0 +1,6 @@
+# Input of scripts/make_campus.py for a deployment on real gateways. Addresses below are documentation addresses.
+campuses:
+  unm:  {lan_if: eno2, re: {ip: 192.0.2.10,    dev: eno1, mbit: 200, pub: "PASTE_PUBLIC_KEY"}, ntn: {ip: 203.0.113.10, dev: eno3, mbit: 20, pub: "PASTE_PUBLIC_KEY"}}
+  nmsu: {lan_if: eno2, re: {ip: 192.0.2.20,    dev: eno1, mbit: 200, pub: "PASTE_PUBLIC_KEY"}, ntn: {ip: 203.0.113.20, dev: eno3, mbit: 20, pub: "PASTE_PUBLIC_KEY"}}
+  nmt:  {lan_if: eno2, re: {ip: 192.0.2.30,    dev: eno1, mbit: 200, pub: "PASTE_PUBLIC_KEY"}, ntn: {ip: 203.0.113.30, dev: eno3, mbit: 20, pub: "PASTE_PUBLIC_KEY"}}
+  ntu:  {lan_if: eno2, re: {ip: 192.0.2.40,    dev: eno1, mbit: 100, pub: "PASTE_PUBLIC_KEY"}, ntn: {ip: 203.0.113.40, dev: eno3, mbit: 20, pub: "PASTE_PUBLIC_KEY"}}

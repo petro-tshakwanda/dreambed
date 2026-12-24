@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use DREAMBED, please cite the paper and this software."
+title: "DREAMBED: An Open Multi-Campus Testbed for Distributed Intelligent Additive Manufacturing"
+version: 1.0.0
+license: Apache-2.0
+repository-code: https://github.com/petro-tshakwanda/dreambed
+url: https://petro-tshakwanda.github.io/dreambed/
+authors:
+  - {family-names: Tshakwanda, given-names: Petro M., affiliation: University of New Mexico}
+  - {family-names: Tsegaye, given-names: Henok B., affiliation: University of New Mexico}
+  - {family-names: Karukutla, given-names: Ashok, affiliation: University of New Mexico}
+  - {family-names: Almaayn, given-names: Raddad, affiliation: University of New Mexico}
+  - {family-names: Ali, given-names: Abid M., affiliation: University of New Mexico}
+  - {family-names: Kumar, given-names: Harsh, affiliation: University of New Mexico}
+  - {family-names: Devetsikiotis, given-names: Michael, affiliation: University of New Mexico}
+  - {family-names: Sacchi, given-names: Claudio, affiliation: University of New Mexico}

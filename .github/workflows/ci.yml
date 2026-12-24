@@ -1,0 +1,12 @@
+name: tests
+on: [push, pull_request]
+jobs:
+  unit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -e ".[test]"
+      - run: gcc -O2 -Wall -Werror -o src/dreamlink/dreamlink src/dreamlink/dreamlink.c
+      - run: python -m pytest -q tests

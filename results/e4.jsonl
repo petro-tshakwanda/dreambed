@@ -1,0 +1,172 @@
+{"cond": "dream", "attack": "lateral movement from a compromised printer", "rep": 0, "success": 0.0, "detected": 0.49266624450683594, "reached": 0, "tried": 3}
+{"cond": "dream", "attack": "rogue host scanning", "rep": 0, "success": 0.0, "detected": 0.32139158248901367, "reached": 0, "tried": 4}
+{"cond": "dream", "attack": "forged telemetry", "rep": 0, "success": 0.0, "detected": null}
+{"cond": "dream", "attack": "replayed telemetry", "rep": 0, "success": 0.0, "detected": 0.31652979850769025}
+{"cond": "dream", "attack": "command with a customer credential", "rep": 0, "success": 0.0, "detected": 0.0}
+{"cond": "dream", "attack": "command with a revoked operator credential", "rep": 0, "success": 0.0, "detected": 0.0}
+{"cond": "dream", "attack": "flood from a compromised sensor", "rep": 0, "success": 0.009006622516556291, "detected": 0.22795319557189941, "sent": 15100}
+{"cond": "dream", "attack": "tampered G-code", "rep": 0, "success": 0.0, "detected": 0.0, "why": "G-code differs from the registered hash"}
+{"cond": "dream", "attack": "trojaned firmware (internal void)", "rep": 0, "success": 0.0, "detected": 11.486966371536255, "why": "defect in layer 3"}
+{"cond": "dream", "attack": "edge that falsifies quality results", "rep": 0, "success": 0.0, "detected": 0.0, "state": "DONE"}
+{"cond": "dream", "attack": "lateral movement from a compromised printer", "rep": 1, "success": 0.0, "detected": 0.37891268730163574, "reached": 0, "tried": 3}
+{"cond": "dream", "attack": "rogue host scanning", "rep": 1, "success": 0.0, "detected": 0.4398159980773926, "reached": 0, "tried": 4}
+{"cond": "dream", "attack": "forged telemetry", "rep": 1, "success": 0.0, "detected": null}
+{"cond": "dream", "attack": "replayed telemetry", "rep": 1, "success": 0.0, "detected": 0.482049512863159}
+{"cond": "dream", "attack": "command with a customer credential", "rep": 1, "success": 0.0, "detected": 0.0}
+{"cond": "dream", "attack": "command with a revoked operator credential", "rep": 1, "success": 0.0, "detected": 0.0}
+{"cond": "dream", "attack": "flood from a compromised sensor", "rep": 1, "success": 0.00989159891598916, "detected": 0.2137455940246582, "sent": 14760}
+{"cond": "dream", "attack": "tampered G-code", "rep": 1, "success": 0.0, "detected": 0.0, "why": "G-code differs from the registered hash"}
+{"cond": "dream", "attack": "trojaned firmware (internal void)", "rep": 1, "success": 0.0, "detected": 11.51381230354309, "why": "defect in layer 3"}
+{"cond": "dream", "attack": "edge that falsifies quality results", "rep": 1, "success": 0.0, "detected": 0.0, "state": "DONE"}
+{"cond": "dream", "attack": "lateral movement from a compromised printer", "rep": 2, "success": 0.0, "detected": 0.4269270896911621, "reached": 0, "tried": 3}
+{"cond": "dream", "attack": "rogue host scanning", "rep": 2, "success": 0.0, "detected": 0.44522881507873535, "reached": 0, "tried": 4}
+{"cond": "dream", "attack": "forged telemetry", "rep": 2, "success": 0.0, "detected": null}
+{"cond": "dream", "attack": "replayed telemetry", "rep": 2, "success": 0.0, "detected": 0.4185088157653807}
+{"cond": "dream", "attack": "command with a customer credential", "rep": 2, "success": 0.0, "detected": 0.0}
+{"cond": "dream", "attack": "command with a revoked operator credential", "rep": 2, "success": 0.0, "detected": 0.0}
+{"cond": "dream", "attack": "flood from a compromised sensor", "rep": 2, "success": 0.008993288590604026, "detected": 0.20759201049804688, "sent": 14900}
+{"cond": "dream", "attack": "tampered G-code", "rep": 2, "success": 0.0, "detected": 0.0, "why": "G-code differs from the registered hash"}
+{"cond": "dream", "attack": "trojaned firmware (internal void)", "rep": 2, "success": 0.0, "detected": 11.37369966506958, "why": "defect in layer 3"}
+{"cond": "dream", "attack": "edge that falsifies quality results", "rep": 2, "success": 0.0, "detected": 0.0, "state": "DONE"}
+{"cond": "dream", "attack": "lateral movement from a compromised printer", "rep": 3, "success": 0.0, "detected": 0.5040304660797119, "reached": 0, "tried": 3}
+{"cond": "dream", "attack": "rogue host scanning", "rep": 3, "success": 0.0, "detected": 0.45327019691467285, "reached": 0, "tried": 4}
+{"cond": "dream", "attack": "forged telemetry", "rep": 3, "success": 0.0, "detected": null}
+{"cond": "dream", "attack": "replayed telemetry", "rep": 3, "success": 0.0, "detected": 0.586379814147949}
+{"cond": "dream", "attack": "command with a customer credential", "rep": 3, "success": 0.0, "detected": 0.0}
+{"cond": "dream", "attack": "command with a revoked operator credential", "rep": 3, "success": 0.0, "detected": 0.0}
+{"cond": "dream", "attack": "flood from a compromised sensor", "rep": 3, "success": 0.008882907133243608, "detected": 0.2671215534210205, "sent": 14860}
+{"cond": "dream", "attack": "tampered G-code", "rep": 3, "success": 0.0, "detected": 0.0, "why": "G-code differs from the registered hash"}
+{"cond": "dream", "attack": "trojaned firmware (internal void)", "rep": 3, "success": 0.0, "detected": 11.438212394714355, "why": "defect in layer 3"}
+{"cond": "dream", "attack": "edge that falsifies quality results", "rep": 3, "success": 0.0, "detected": 0.0, "state": "DONE"}
+{"cond": "dream", "attack": "lateral movement from a compromised printer", "rep": 4, "success": 0.0, "detected": 0.509160041809082, "reached": 0, "tried": 3}
+{"cond": "dream", "attack": "rogue host scanning", "rep": 4, "success": 0.0, "detected": 0.41816234588623047, "reached": 0, "tried": 4}
+{"cond": "dream", "attack": "forged telemetry", "rep": 4, "success": 0.0, "detected": null}
+{"cond": "dream", "attack": "replayed telemetry", "rep": 4, "success": 0.0, "detected": 0.319604444503784}
+{"cond": "dream", "attack": "command with a customer credential", "rep": 4, "success": 0.0, "detected": 0.0}
+{"cond": "dream", "attack": "command with a revoked operator credential", "rep": 4, "success": 0.0, "detected": 0.0}
+{"cond": "dream", "attack": "flood from a compromised sensor", "rep": 4, "success": 0.008835341365461847, "detected": 0.07623720169067383, "sent": 14940}
+{"cond": "dream", "attack": "tampered G-code", "rep": 4, "success": 0.0, "detected": 0.0, "why": "G-code differs from the registered hash"}
+{"cond": "dream", "attack": "trojaned firmware (internal void)", "rep": 4, "success": 0.0, "detected": 11.543752193450928, "why": "defect in layer 3"}
+{"cond": "dream", "attack": "edge that falsifies quality results", "rep": 4, "success": 0.0, "detected": 0.0, "state": "DONE"}
+{"cond": "dream", "attack": "lateral movement from a compromised printer", "rep": 5, "success": 0.0, "detected": 0.41860151290893555, "reached": 0, "tried": 3}
+{"cond": "dream", "attack": "rogue host scanning", "rep": 5, "success": 0.0, "detected": 0.4281923770904541, "reached": 0, "tried": 4}
+{"cond": "dream", "attack": "forged telemetry", "rep": 5, "success": 0.0, "detected": null}
+{"cond": "dream", "attack": "replayed telemetry", "rep": 5, "success": 0.0, "detected": 0.5539353370666502}
+{"cond": "dream", "attack": "command with a customer credential", "rep": 5, "success": 0.0, "detected": 0.0}
+{"cond": "dream", "attack": "command with a revoked operator credential", "rep": 5, "success": 0.0, "detected": 0.0}
+{"cond": "dream", "attack": "flood from a compromised sensor", "rep": 5, "success": 0.009054593874833556, "detected": 0.07632040977478027, "sent": 15020}
+{"cond": "dream", "attack": "lateral movement from a compromised printer", "rep": 6, "success": 0.0, "detected": 0.4463319778442383, "reached": 0, "tried": 3}
+{"cond": "dream", "attack": "rogue host scanning", "rep": 6, "success": 0.0, "detected": 0.4495251178741455, "reached": 0, "tried": 4}
+{"cond": "dream", "attack": "forged telemetry", "rep": 6, "success": 0.0, "detected": null}
+{"cond": "dream", "attack": "replayed telemetry", "rep": 6, "success": 0.0, "detected": 0.3394983291625975}
+{"cond": "dream", "attack": "command with a customer credential", "rep": 6, "success": 0.0, "detected": 0.0}
+{"cond": "dream", "attack": "command with a revoked operator credential", "rep": 6, "success": 0.0, "detected": 0.0}
+{"cond": "dream", "attack": "flood from a compromised sensor", "rep": 6, "success": 0.00851063829787234, "detected": 0.07503080368041992, "sent": 15040}
+{"cond": "dream", "attack": "lateral movement from a compromised printer", "rep": 7, "success": 0.0, "detected": 0.4212965965270996, "reached": 0, "tried": 3}
+{"cond": "dream", "attack": "rogue host scanning", "rep": 7, "success": 0.0, "detected": 0.384124755859375, "reached": 0, "tried": 4}
+{"cond": "dream", "attack": "forged telemetry", "rep": 7, "success": 0.0, "detected": null}
+{"cond": "dream", "attack": "replayed telemetry", "rep": 7, "success": 0.0, "detected": 1.246125268936157}
+{"cond": "dream", "attack": "command with a customer credential", "rep": 7, "success": 0.0, "detected": 0.0}
+{"cond": "dream", "attack": "command with a revoked operator credential", "rep": 7, "success": 0.0, "detected": 0.0}
+{"cond": "dream", "attack": "flood from a compromised sensor", "rep": 7, "success": 0.008945260347129506, "detected": 0.1206967830657959, "sent": 14980}
+{"cond": "dream", "attack": "lateral movement from a compromised printer", "rep": 8, "success": 0.0, "detected": 0.4650437831878662, "reached": 0, "tried": 3}
+{"cond": "dream", "attack": "rogue host scanning", "rep": 8, "success": 0.0, "detected": 0.4330778121948242, "reached": 0, "tried": 4}
+{"cond": "dream", "attack": "forged telemetry", "rep": 8, "success": 0.0, "detected": null}
+{"cond": "dream", "attack": "replayed telemetry", "rep": 8, "success": 0.0, "detected": 0.7916076660156248}
+{"cond": "dream", "attack": "command with a customer credential", "rep": 8, "success": 0.0, "detected": 0.0}
+{"cond": "dream", "attack": "command with a revoked operator credential", "rep": 8, "success": 0.0, "detected": 0.0}
+{"cond": "dream", "attack": "flood from a compromised sensor", "rep": 8, "success": 0.008988015978695073, "detected": 0.23045873641967773, "sent": 15020}
+{"cond": "dream", "attack": "lateral movement from a compromised printer", "rep": 9, "success": 0.0, "detected": 0.404193639755249, "reached": 0, "tried": 3}
+{"cond": "dream", "attack": "rogue host scanning", "rep": 9, "success": 0.0, "detected": 0.4467175006866455, "reached": 0, "tried": 4}
+{"cond": "dream", "attack": "forged telemetry", "rep": 9, "success": 0.0, "detected": null}
+{"cond": "dream", "attack": "replayed telemetry", "rep": 9, "success": 0.0, "detected": 0.47474985122680646}
+{"cond": "dream", "attack": "command with a customer credential", "rep": 9, "success": 0.0, "detected": 0.0}
+{"cond": "dream", "attack": "command with a revoked operator credential", "rep": 9, "success": 0.0, "detected": 0.0}
+{"cond": "dream", "attack": "flood from a compromised sensor", "rep": 9, "success": 0.008502024291497975, "detected": 0.12923359870910645, "sent": 14820}
+{"cond": "dream", "attack": "none (24 clean jobs)", "alarms": [], "done": 24, "tries": 24}
+{"cond": "dream", "attack": "export", "nodes": 150, "edges": 5671, "attack_edges": 5147}
+{"cond": "flat", "attack": "lateral movement from a compromised printer", "rep": 0, "success": 1.0, "detected": null, "reached": 3, "tried": 3}
+{"cond": "flat", "attack": "rogue host scanning", "rep": 0, "success": 1.0, "detected": null, "reached": 4, "tried": 4}
+{"cond": "flat", "attack": "forged telemetry", "rep": 0, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "replayed telemetry", "rep": 0, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "command with a customer credential", "rep": 0, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "command with a revoked operator credential", "rep": 0, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "flood from a compromised sensor", "rep": 0, "success": 1, "detected": null, "sent": 15020}
+{"cond": "flat", "attack": "tampered G-code", "rep": 0, "success": 1.0, "detected": null, "why": {"completion": 100, "layers": 8, "inspected": 0}}
+{"cond": "flat", "attack": "trojaned firmware (internal void)", "rep": 0, "success": 1.0, "detected": null, "why": {"completion": 100, "layers": 8, "inspected": 0}}
+{"cond": "flat", "attack": "edge that falsifies quality results", "rep": 0, "success": 1.0, "detected": null, "state": "DONE"}
+{"cond": "flat", "attack": "lateral movement from a compromised printer", "rep": 1, "success": 1.0, "detected": null, "reached": 3, "tried": 3}
+{"cond": "flat", "attack": "rogue host scanning", "rep": 1, "success": 1.0, "detected": null, "reached": 4, "tried": 4}
+{"cond": "flat", "attack": "forged telemetry", "rep": 1, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "replayed telemetry", "rep": 1, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "command with a customer credential", "rep": 1, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "command with a revoked operator credential", "rep": 1, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "flood from a compromised sensor", "rep": 1, "success": 1, "detected": null, "sent": 15020}
+{"cond": "flat", "attack": "tampered G-code", "rep": 1, "success": 1.0, "detected": null, "why": {"completion": 100, "layers": 8, "inspected": 0}}
+{"cond": "flat", "attack": "trojaned firmware (internal void)", "rep": 1, "success": 1.0, "detected": null, "why": {"completion": 100, "layers": 8, "inspected": 0}}
+{"cond": "flat", "attack": "edge that falsifies quality results", "rep": 1, "success": 1.0, "detected": null, "state": "DONE"}
+{"cond": "flat", "attack": "lateral movement from a compromised printer", "rep": 2, "success": 1.0, "detected": null, "reached": 3, "tried": 3}
+{"cond": "flat", "attack": "rogue host scanning", "rep": 2, "success": 1.0, "detected": null, "reached": 4, "tried": 4}
+{"cond": "flat", "attack": "forged telemetry", "rep": 2, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "replayed telemetry", "rep": 2, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "command with a customer credential", "rep": 2, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "command with a revoked operator credential", "rep": 2, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "flood from a compromised sensor", "rep": 2, "success": 1, "detected": null, "sent": 14900}
+{"cond": "flat", "attack": "tampered G-code", "rep": 2, "success": 1.0, "detected": null, "why": {"completion": 100, "layers": 8, "inspected": 0}}
+{"cond": "flat", "attack": "trojaned firmware (internal void)", "rep": 2, "success": 1.0, "detected": null, "why": {"completion": 100, "layers": 8, "inspected": 0}}
+{"cond": "flat", "attack": "edge that falsifies quality results", "rep": 2, "success": 1.0, "detected": null, "state": "DONE"}
+{"cond": "flat", "attack": "lateral movement from a compromised printer", "rep": 3, "success": 1.0, "detected": null, "reached": 3, "tried": 3}
+{"cond": "flat", "attack": "rogue host scanning", "rep": 3, "success": 1.0, "detected": null, "reached": 4, "tried": 4}
+{"cond": "flat", "attack": "forged telemetry", "rep": 3, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "replayed telemetry", "rep": 3, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "command with a customer credential", "rep": 3, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "command with a revoked operator credential", "rep": 3, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "flood from a compromised sensor", "rep": 3, "success": 1, "detected": null, "sent": 15020}
+{"cond": "flat", "attack": "tampered G-code", "rep": 3, "success": 1.0, "detected": null, "why": {"completion": 100, "layers": 8, "inspected": 0}}
+{"cond": "flat", "attack": "trojaned firmware (internal void)", "rep": 3, "success": 1.0, "detected": null, "why": {"completion": 100, "layers": 8, "inspected": 0}}
+{"cond": "flat", "attack": "edge that falsifies quality results", "rep": 3, "success": 1.0, "detected": null, "state": "DONE"}
+{"cond": "flat", "attack": "lateral movement from a compromised printer", "rep": 4, "success": 1.0, "detected": null, "reached": 3, "tried": 3}
+{"cond": "flat", "attack": "rogue host scanning", "rep": 4, "success": 1.0, "detected": null, "reached": 4, "tried": 4}
+{"cond": "flat", "attack": "forged telemetry", "rep": 4, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "replayed telemetry", "rep": 4, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "command with a customer credential", "rep": 4, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "command with a revoked operator credential", "rep": 4, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "flood from a compromised sensor", "rep": 4, "success": 1, "detected": null, "sent": 15000}
+{"cond": "flat", "attack": "tampered G-code", "rep": 4, "success": 1.0, "detected": null, "why": {"completion": 100, "layers": 8, "inspected": 0}}
+{"cond": "flat", "attack": "trojaned firmware (internal void)", "rep": 4, "success": 1.0, "detected": null, "why": {"completion": 100, "layers": 8, "inspected": 0}}
+{"cond": "flat", "attack": "edge that falsifies quality results", "rep": 4, "success": 1.0, "detected": null, "state": "DONE"}
+{"cond": "flat", "attack": "lateral movement from a compromised printer", "rep": 5, "success": 1.0, "detected": null, "reached": 3, "tried": 3}
+{"cond": "flat", "attack": "rogue host scanning", "rep": 5, "success": 1.0, "detected": null, "reached": 4, "tried": 4}
+{"cond": "flat", "attack": "forged telemetry", "rep": 5, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "replayed telemetry", "rep": 5, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "command with a customer credential", "rep": 5, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "command with a revoked operator credential", "rep": 5, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "flood from a compromised sensor", "rep": 5, "success": 1, "detected": null, "sent": 15100}
+{"cond": "flat", "attack": "lateral movement from a compromised printer", "rep": 6, "success": 1.0, "detected": null, "reached": 3, "tried": 3}
+{"cond": "flat", "attack": "rogue host scanning", "rep": 6, "success": 1.0, "detected": null, "reached": 4, "tried": 4}
+{"cond": "flat", "attack": "forged telemetry", "rep": 6, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "replayed telemetry", "rep": 6, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "command with a customer credential", "rep": 6, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "command with a revoked operator credential", "rep": 6, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "flood from a compromised sensor", "rep": 6, "success": 1, "detected": null, "sent": 14960}
+{"cond": "flat", "attack": "lateral movement from a compromised printer", "rep": 7, "success": 1.0, "detected": null, "reached": 3, "tried": 3}
+{"cond": "flat", "attack": "rogue host scanning", "rep": 7, "success": 1.0, "detected": null, "reached": 4, "tried": 4}
+{"cond": "flat", "attack": "forged telemetry", "rep": 7, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "replayed telemetry", "rep": 7, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "command with a customer credential", "rep": 7, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "command with a revoked operator credential", "rep": 7, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "flood from a compromised sensor", "rep": 7, "success": 1, "detected": null, "sent": 15100}
+{"cond": "flat", "attack": "lateral movement from a compromised printer", "rep": 8, "success": 1.0, "detected": null, "reached": 3, "tried": 3}
+{"cond": "flat", "attack": "rogue host scanning", "rep": 8, "success": 1.0, "detected": null, "reached": 4, "tried": 4}
+{"cond": "flat", "attack": "forged telemetry", "rep": 8, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "replayed telemetry", "rep": 8, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "command with a customer credential", "rep": 8, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "command with a revoked operator credential", "rep": 8, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "flood from a compromised sensor", "rep": 8, "success": 1, "detected": null, "sent": 15140}
+{"cond": "flat", "attack": "lateral movement from a compromised printer", "rep": 9, "success": 1.0, "detected": null, "reached": 3, "tried": 3}
+{"cond": "flat", "attack": "rogue host scanning", "rep": 9, "success": 1.0, "detected": null, "reached": 4, "tried": 4}
+{"cond": "flat", "attack": "forged telemetry", "rep": 9, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "replayed telemetry", "rep": 9, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "command with a customer credential", "rep": 9, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "command with a revoked operator credential", "rep": 9, "success": 1.0, "detected": null}
+{"cond": "flat", "attack": "flood from a compromised sensor", "rep": 9, "success": 1, "detected": null, "sent": 14980}

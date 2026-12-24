@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dreambed"
+version = "1.0.0"
+description = "Open testbed for distributed intelligent additive manufacturing across four campuses"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+dependencies = ["numpy", "scipy", "matplotlib", "pyyaml", "paho-mqtt>=2.1", "rdflib>=7", "os-ken>=5", "asyncua>=3", "cryptography"]
+[project.optional-dependencies]
+test = ["pytest"]
+[project.scripts]
+dreambed = "dreambed.cli:main"
+[tool.setuptools]
+packages = ["dreambed", "dreambed.devices"]
+[tool.setuptools.package-data]
+dreambed = ["dashboard.html"]

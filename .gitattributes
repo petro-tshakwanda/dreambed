@@ -1,0 +1,6 @@
+# Text files keep Unix line endings, also when the repository is handled on Windows: shell scripts fail with CRLF.
+* text=auto eol=lf
+*.png binary
+*.npz binary
+*.pdf binary
+*.ps1 text eol=crlf

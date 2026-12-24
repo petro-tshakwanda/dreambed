@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+src/dreamlink/dreamlink
+.venv/
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.blg
+
+# the manuscript stays private until publication
+paper/
+results/*.log
