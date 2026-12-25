@@ -1,0 +1,151 @@
+id,type,attr
+nmsu,campus,{}
+nmsu-prusa-xl,device,"{""kind"": ""printer"", ""model"": ""prusa-xl""}"
+nmsu-hyrel,device,"{""kind"": ""printer"", ""model"": ""hyrel""}"
+nmsu-ender3,device,"{""kind"": ""printer"", ""model"": ""ender3""}"
+nmsu-cam,device,"{""kind"": ""camera"", ""model"": null}"
+nmsu-power,device,"{""kind"": ""power"", ""model"": null}"
+nmsu-cnc,device,"{""kind"": ""cnc"", ""model"": null}"
+nmsu-furnace,device,"{""kind"": ""plc"", ""model"": null}"
+nmsu-robot,device,"{""kind"": ""robot"", ""model"": null}"
+nmsu-agv,device,"{""kind"": ""agv"", ""model"": null}"
+nmsu-cmm,device,"{""kind"": ""cmm"", ""model"": null}"
+nmsu-env,device,"{""kind"": ""env"", ""model"": null}"
+unm,campus,{}
+unm-ender3,device,"{""kind"": ""printer"", ""model"": ""ender3""}"
+unm-x1c,device,"{""kind"": ""printer"", ""model"": ""bambu-x1c""}"
+unm-cam,device,"{""kind"": ""camera"", ""model"": null}"
+unm-power,device,"{""kind"": ""power"", ""model"": null}"
+unm-robot,device,"{""kind"": ""robot"", ""model"": null}"
+unm-cmm,device,"{""kind"": ""cmm"", ""model"": null}"
+unm-env,device,"{""kind"": ""env"", ""model"": null}"
+nmt,campus,{}
+nmt-k1,device,"{""kind"": ""printer"", ""model"": ""creality-k1""}"
+nmt-ender3,device,"{""kind"": ""printer"", ""model"": ""ender3""}"
+nmt-cam,device,"{""kind"": ""camera"", ""model"": null}"
+nmt-power,device,"{""kind"": ""power"", ""model"": null}"
+nmt-robot,device,"{""kind"": ""robot"", ""model"": null}"
+nmt-cmm,device,"{""kind"": ""cmm"", ""model"": null}"
+nmt-env,device,"{""kind"": ""env"", ""model"": null}"
+ntu,campus,{}
+ntu-prusa-xl,device,"{""kind"": ""printer"", ""model"": ""prusa-xl""}"
+ntu-lpbf,device,"{""kind"": ""lpbf"", ""model"": null}"
+ntu-cam,device,"{""kind"": ""camera"", ""model"": null}"
+ntu-power,device,"{""kind"": ""power"", ""model"": null}"
+ntu-cnc,device,"{""kind"": ""cnc"", ""model"": null}"
+ntu-furnace,device,"{""kind"": ""plc"", ""model"": null}"
+ntu-robot,device,"{""kind"": ""robot"", ""model"": null}"
+ntu-agv,device,"{""kind"": ""agv"", ""model"": null}"
+ntu-cmm,device,"{""kind"": ""cmm"", ""model"": null}"
+ntu-env,device,"{""kind"": ""env"", ""model"": null}"
+edge-nmt,host,{}
+alarm:scan,alarm,{}
+rogue-nmt,host,{}
+alarm:replay,alarm,{}
+alarm:refused_command,alarm,{}
+alarm:flood,alarm,{}
+alarm:gcode_mismatch,alarm,{}
+Vdream0,job,{}
+Ja0d10321,job,{}
+Vdream1,job,{}
+Je0b7aa9a,job,{}
+Vdream2,job,{}
+Jcec0a6ee,job,{}
+Vdream3,job,{}
+Jab99cf44,job,{}
+Vdream4,job,{}
+J91538143,job,{}
+J6c6f137f,job,{}
+Jbaa0bbfe,job,{}
+J7401ac70,job,{}
+Jf798ed7a,job,{}
+Jdf26e111,job,{}
+J6e3b8823,job,{}
+edge-nmsu,host,{}
+J77eab9b0,job,{}
+J412fdec6,job,{}
+Jd96657e3,job,{}
+J646b9787,job,{}
+Ja8e33854,job,{}
+Jb85f9214,job,{}
+Jfcf47c11,job,{}
+Ja918860b,job,{}
+edge-ntu,host,{}
+Jf32c7286,job,{}
+Jb22c67c5,job,{}
+J5846be9c,job,{}
+edge-unm,host,{}
+Je160d355,job,{}
+J2fcd3df4,job,{}
+J172ab26d,job,{}
+J6297c8b4,job,{}
+J04f975f2,job,{}
+J64f0d211,job,{}
+J79cc1c7e,job,{}
+10.1.0.10:1883,service,{}
+10.1.0.10:8000,service,{}
+10.1.0.10:7000,service,{}
+gw-unm,host,{}
+10.1.0.20:9000,service,{}
+10.1.1.1:*,service,{}
+10.1.1.2:*,service,{}
+10.1.1.11:*,service,{}
+10.1.1.12:*,service,{}
+10.1.1.23:*,service,{}
+10.1.1.25:*,service,{}
+10.1.1.31:*,service,{}
+10.1.0.10:*,service,{}
+10.1.0.20:*,service,{}
+203.0.113.53:53,service,{}
+10.255.255.53:53,service,{}
+10.2.0.10:1883,service,{}
+10.2.0.10:8000,service,{}
+gw-nmsu,host,{}
+10.2.0.10:7000,service,{}
+10.2.1.1:*,service,{}
+10.2.1.2:*,service,{}
+10.2.1.3:*,service,{}
+10.2.1.11:*,service,{}
+10.2.1.12:*,service,{}
+10.2.1.21:*,service,{}
+10.2.1.22:*,service,{}
+10.2.1.23:*,service,{}
+10.2.1.24:*,service,{}
+10.2.1.25:*,service,{}
+10.2.1.31:*,service,{}
+10.2.0.10:*,service,{}
+10.2.0.10:60336,service,{}
+10.3.0.10:8000,service,{}
+hmi-nmt,host,{}
+10.3.0.10:1883,service,{}
+gw-nmt,host,{}
+10.3.0.10:7000,service,{}
+10.3.0.30:*,service,{}
+10.3.1.1:*,service,{}
+10.3.1.2:*,service,{}
+10.3.1.11:*,service,{}
+10.3.1.12:*,service,{}
+10.3.1.23:*,service,{}
+10.3.1.25:*,service,{}
+10.3.1.31:*,service,{}
+10.3.0.10:*,service,{}
+10.3.1.2:5000,service,{}
+10.3.1.23:5000,service,{}
+10.3.1.25:8080,service,{}
+10.3.1.1:5000,service,{}
+10.4.0.10:1883,service,{}
+10.4.0.10:8000,service,{}
+gw-ntu,host,{}
+10.4.0.10:7000,service,{}
+10.4.1.1:*,service,{}
+10.4.1.2:*,service,{}
+10.4.1.11:*,service,{}
+10.4.1.12:*,service,{}
+10.4.1.21:*,service,{}
+10.4.1.22:*,service,{}
+10.4.1.23:*,service,{}
+10.4.1.24:*,service,{}
+10.4.1.25:*,service,{}
+10.4.1.31:*,service,{}
+10.4.0.10:*,service,{}
+role:orchestrator,person,{}

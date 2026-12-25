@@ -1,0 +1,15 @@
+date: 2026-12-24T15:35:18-07:00
+mode: full  cores: all
+commit: 7d4a663
+kernel: 7.0.0-44-generic
+CPU(s):                                  22
+Model name:                              Intel(R) Core(TM) Ultra 9 185H
+CPU(s) scaling MHz:                      44%
+Mem:            30Gi       8.0Gi        14Gi       1.8Gi       9.7Gi        22Gi
+Python 3.12.3
+asyncua==3.0.1
+numpy==2.5.5
+os-ken==5.0.0
+paho-mqtt==2.2.0
+scipy==1.18.1
+ovs-vsctl (Open vSwitch) 3.3.9

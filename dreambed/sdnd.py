@@ -140,5 +140,5 @@ def ask(cfg, site, timeout=3, **q):
 
 if __name__ == "__main__":
     from os_ken import cfg as ocfg
-    ocfg.CONF(["--ofp-tcp-listen-port", str(6650 + sid(load(), SITE)), "--ofp-listen-host", "127.0.0.1"], project="os_ken", version="1")
+    ocfg.CONF(["--ofp-tcp-listen-port", open(f"{load()['runtime_dir']}/ofp-{SITE}").read(), "--ofp-listen-host", "127.0.0.1"], project="os_ken", version="1")
     app_manager.AppManager.run_apps(["dreambed.sdnd"])

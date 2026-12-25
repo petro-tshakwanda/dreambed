@@ -32,13 +32,14 @@ def broker(cfg, s, acl=True):
 def svc(cfg, name, mod, *a, netns=None, env=None): return topo.spawn(cfg, name, [PY, "-m", f"dreambed.{mod}", *a], netns=netns, env=env)
 
 
-def wait_for(f, t=60, what=""):
+def wait_for(f, t=60, what="", logfile=None):
     end = time.time() + t
     while time.time() < end:
         try:
             if f(): return
         except (OSError, ValueError, KeyError, RuntimeError, json.JSONDecodeError): pass
         time.sleep(.25)
+    if logfile and os.path.exists(logfile): print(f"last lines of {logfile}:\n" + "".join(open(logfile, errors="replace").readlines()[-15:]), file=sys.stderr)
     raise TimeoutError(f"{what} not ready after {t} s; see the logs in the runtime directory")
 
 
@@ -52,7 +53,7 @@ class in_ns:
 def start(cfg, net_only=False, ledgers=True, devices=True, qos="htb", env=None):
     topo.up(cfg, qos); identity.provision(cfg); env = env or {}
     for s in sites(cfg): svc(cfg, f"sdn-{s}", "sdnd", env={"DREAMBED_SITE": s, **env})
-    for s in sites(cfg): wait_for(lambda: ask(cfg, s, op="ping")["ok"], 30, f"SDN {s}")
+    for s in sites(cfg): wait_for(lambda: ask(cfg, s, op="ping")["ok"], 30, f"SDN {s}", f"{cfg['runtime_dir']}/log/sdn-{s}.log")
     if cfg["fabric"]["mode"] == "dream": wait_for(lambda: all(len([w for w in json.load(open(f"{cfg['runtime_dir']}/path-{s}.json"))["routes"].values() if w]) == 12 for s in sites(cfg)), 30, "paths")
     if net_only: return
     if ledgers:

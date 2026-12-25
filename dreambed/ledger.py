@@ -14,6 +14,7 @@ from .identity import check, key, pubs
 
 PEER, API = 7000, 7001
 T_PROP, T_VOTE, T_INC, MAX_TX = .35, .25, .2, 500
+BATCH = float(os.environ.get("DREAMBED_LEDGER_BATCH_MS", 0)) / 1000      # smallest block interval; a central orderer on a fast host outruns its followers without it
 
 
 class State:
@@ -116,6 +117,7 @@ class Node:
             if s.me not in s.V: await s.until(ahead, 1); continue
             if s.r == 0 and not s.pool and not any(k[1] == h for k in s.msgs): await s.until(lambda: ahead() or s.pool or any(k[1] == h for k in s.msgs), 1); continue
             r = s.r; late = lambda: ahead() or any(len({f for k in ("prop", "pv", "pc") for f in s.msgs.get((k, h, x), {})}) >= len(s.V) - s.q + 1 for x in range(r + 1, r + 4))
+            if BATCH and r == 0 and s.leader(h, r) == s.me and s.chain: await asyncio.sleep(max(0, BATCH - (time.monotonic() - s.last)))
             if s.leader(h, r) == s.me and s.byz != "silent":
                 b = s.valid[1] or dict(h=h, prev=s.chain[-1]["id"] if s.chain else "", app=s.st.digest(), t=time.time(), by=s.me, txs=list(s.pool.values())[:MAX_TX]); i = sha(canon(b))
                 s.cast(s.sig(dict(k="prop", h=h, r=r, id=i, vr=s.valid[0], block=b)))
@@ -144,7 +146,7 @@ class Node:
         """Commit a block on the strength of its certificate, whether we took part in the vote or are catching up."""
         b = c["block"]
         if b["h"] != s.h or sha(canon(b)) != c["id"] or len({m["f"] for m in c["cert"] if m["id"] == c["id"] and m["h"] == b["h"] and m["r"] == c["r"] and m["k"] == "pc" and s.ok(m)}) < s.q or not s.valid_block(b): return
-        s.chain.append(c); now = time.time()
+        s.chain.append(c); now = time.time(); s.last = time.monotonic()
         for t in b["txs"]:
             r = s.st.apply(t, b["h"]); s.pool.pop(t["id"], None); f = s.wait.pop(t["id"], None)
             if f and not f.done(): f.set_result(dict(h=b["h"], result=r))

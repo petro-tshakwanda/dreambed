@@ -48,7 +48,7 @@ def main(me):
         for r in S:
             k = mark(socket.socket(socket.AF_INET, socket.SOCK_DGRAM), "control"); k.setblocking(False); k.bind((vx_ip(cfg, u, me, r), 5301))
             P.append(Path(u, r, k, (vx_ip(cfg, u, r, me), 5301), link_params(cfg, u, me)["rate_mbit"], cap))
-    bysock = {p.sock: p for p in P}; lsdb = {}; myseq = int(time.time() * 1000); installed = {}; dirty = True; nxt = time.monotonic(); n = 0; t_stat = 0
+    bysock = {p.sock: p for p in P}; lsdb = {}; myseq = int(time.time() * 1000); installed = {}; dirty = True; nxt = time.monotonic(); n = 0; t_stat = 0; now_ = F.get("flood", "periodic") == "immediate"; flood = fwd = False
     use = {}                                                     # (peer, slice) -> underlay currently used on that hop
     while True:
         now = time.monotonic()
@@ -68,11 +68,12 @@ def main(me):
                     try: k.sendto(json.dumps({"e": m["s"]}).encode(), p.dst)
                     except OSError: pass
                     for a, l in (m.get("d") or {}).items():
-                        if a != me and l["n"] > lsdb.get(a, {"n": 0})["n"]: lsdb[a] = l; dirty = True
+                        if a != me and l["n"] > lsdb.get(a, {"n": 0})["n"]: lsdb[a] = l; dirty = True; fwd = now_
+        flood = flood or fwd; fwd = False
         now = time.monotonic()
         if now >= nxt:
             nxt = max(nxt + dt, now); n += 1
-            msg = {"d": lsdb} if dirty or n % 10 == 0 else {}
+            msg = {"d": lsdb} if flood or n % 10 == 0 else {}; flood = False
             for p in P:
                 late = 0.2 if p.rtt is None else max(0.03, 3 * p.rtt / 1000)
                 for q in [q for q, t in p.sent.items() if now - t > late]: del p.sent[q]; p.hist.append(0)
@@ -97,7 +98,7 @@ def main(me):
                     was = lsdb.get(me, {}).get("l", {}).get(r, {}).get(sl)
                     keep = u == old and was is not None and abs(c[u] - was) < max(2.0, F["hysteresis"] * was)
                     use[r, sl] = u; links.setdefault(r, {})[sl] = was if keep else round(c[u], 2)
-            if links != lsdb.get(me, {}).get("l"): myseq += 1; lsdb[me] = {"n": myseq, "l": links}
+            if links != lsdb.get(me, {}).get("l"): myseq += 1; lsdb[me] = {"n": myseq, "l": links}; flood = now_
             batch = []
             for sl in SL:
                 best = spf(lsdb, me, sl)

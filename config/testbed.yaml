@@ -55,6 +55,7 @@ fabric:
   hysteresis: 0.25
   holddown_s: 3
   relay: true
+  flood: periodic         # when changed link costs are sent on: periodic (every tenth probe, 500 ms; used in the paper) | immediate (with the next probe)
 
 # --------------------------------------------------------------- devices ----
 # addr is 10.<site>.1.<n>. 'model' selects an emulator profile; 'adapter: octoprint' plus 'url' points the same twin

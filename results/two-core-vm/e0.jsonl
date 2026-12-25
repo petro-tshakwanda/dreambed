@@ -1,0 +1,100 @@
+{"kind": "delay", "set": 1.0, "rtt": 1.265, "mdev": 0.106, "rep": 0}
+{"kind": "delay", "set": 1.0, "rtt": 1.248, "mdev": 0.123, "rep": 1}
+{"kind": "delay", "set": 1.0, "rtt": 1.206, "mdev": 0.089, "rep": 2}
+{"kind": "delay", "set": 1.0, "rtt": 1.21, "mdev": 0.091, "rep": 3}
+{"kind": "delay", "set": 1.0, "rtt": 1.193, "mdev": 0.069, "rep": 4}
+{"kind": "delay", "set": 2, "rtt": 2.205, "mdev": 0.088, "rep": 0}
+{"kind": "delay", "set": 2, "rtt": 2.196, "mdev": 0.072, "rep": 1}
+{"kind": "delay", "set": 2, "rtt": 2.192, "mdev": 0.079, "rep": 2}
+{"kind": "delay", "set": 2, "rtt": 2.192, "mdev": 0.076, "rep": 3}
+{"kind": "delay", "set": 2, "rtt": 2.205, "mdev": 0.085, "rep": 4}
+{"kind": "delay", "set": 5.0, "rtt": 5.203, "mdev": 0.081, "rep": 0}
+{"kind": "delay", "set": 5.0, "rtt": 5.209, "mdev": 0.123, "rep": 1}
+{"kind": "delay", "set": 5.0, "rtt": 5.221, "mdev": 0.266, "rep": 2}
+{"kind": "delay", "set": 5.0, "rtt": 5.211, "mdev": 0.076, "rep": 3}
+{"kind": "delay", "set": 5.0, "rtt": 5.214, "mdev": 0.112, "rep": 4}
+{"kind": "delay", "set": 10, "rtt": 10.22, "mdev": 0.101, "rep": 0}
+{"kind": "delay", "set": 10, "rtt": 10.22, "mdev": 0.094, "rep": 1}
+{"kind": "delay", "set": 10, "rtt": 10.19, "mdev": 0.059, "rep": 2}
+{"kind": "delay", "set": 10, "rtt": 10.198, "mdev": 0.064, "rep": 3}
+{"kind": "delay", "set": 10, "rtt": 10.206, "mdev": 0.08, "rep": 4}
+{"kind": "delay", "set": 20, "rtt": 20.18, "mdev": 0.061, "rep": 0}
+{"kind": "delay", "set": 20, "rtt": 20.162, "mdev": 0.048, "rep": 1}
+{"kind": "delay", "set": 20, "rtt": 20.177, "mdev": 0.07, "rep": 2}
+{"kind": "delay", "set": 20, "rtt": 20.178, "mdev": 0.057, "rep": 3}
+{"kind": "delay", "set": 20, "rtt": 20.172, "mdev": 0.052, "rep": 4}
+{"kind": "delay", "set": 50, "rtt": 50.168, "mdev": 0.064, "rep": 0}
+{"kind": "delay", "set": 50, "rtt": 50.184, "mdev": 0.072, "rep": 1}
+{"kind": "delay", "set": 50, "rtt": 50.189, "mdev": 0.066, "rep": 2}
+{"kind": "delay", "set": 50, "rtt": 50.186, "mdev": 0.074, "rep": 3}
+{"kind": "delay", "set": 50, "rtt": 50.188, "mdev": 0.068, "rep": 4}
+{"kind": "delay", "set": 100, "rtt": 100.201, "mdev": 0.071, "rep": 0}
+{"kind": "delay", "set": 100, "rtt": 100.262, "mdev": 0.247, "rep": 1}
+{"kind": "delay", "set": 100, "rtt": 100.222, "mdev": 0.085, "rep": 2}
+{"kind": "delay", "set": 100, "rtt": 100.221, "mdev": 0.096, "rep": 3}
+{"kind": "delay", "set": 100, "rtt": 100.216, "mdev": 0.077, "rep": 4}
+{"kind": "delay", "set": 200, "rtt": 200.238, "mdev": 0.221, "rep": 0}
+{"kind": "delay", "set": 200, "rtt": 200.235, "mdev": 0.123, "rep": 1}
+{"kind": "delay", "set": 200, "rtt": 200.215, "mdev": 0.091, "rep": 2}
+{"kind": "delay", "set": 200, "rtt": 200.204, "mdev": 0.08, "rep": 3}
+{"kind": "delay", "set": 200, "rtt": 200.215, "mdev": 0.095, "rep": 4}
+{"kind": "loss", "set": 0.001, "got": 0.0003872966692486445, "n": 2582, "rep": 0}
+{"kind": "loss", "set": 0.001, "got": 0.00039184952978056425, "n": 2552, "rep": 1}
+{"kind": "loss", "set": 0.001, "got": 0.001563721657544957, "n": 2558, "rep": 2}
+{"kind": "loss", "set": 0.001, "got": 0.0011755485893416929, "n": 2552, "rep": 3}
+{"kind": "loss", "set": 0.001, "got": 0.0023510971786833857, "n": 2552, "rep": 4}
+{"kind": "loss", "set": 0.005, "got": 0.004692999608916699, "n": 2557, "rep": 0}
+{"kind": "loss", "set": 0.005, "got": 0.0027269185820023374, "n": 2567, "rep": 1}
+{"kind": "loss", "set": 0.005, "got": 0.006632852126414358, "n": 2563, "rep": 2}
+{"kind": "loss", "set": 0.005, "got": 0.007809449433814916, "n": 2561, "rep": 3}
+{"kind": "loss", "set": 0.005, "got": 0.0019561815336463224, "n": 2556, "rep": 4}
+{"kind": "loss", "set": 0.01, "got": 0.015098722415795587, "n": 2583, "rep": 0}
+{"kind": "loss", "set": 0.01, "got": 0.005836575875486381, "n": 2570, "rep": 1}
+{"kind": "loss", "set": 0.01, "got": 0.017034456058846303, "n": 2583, "rep": 2}
+{"kind": "loss", "set": 0.01, "got": 0.015473887814313346, "n": 2585, "rep": 3}
+{"kind": "loss", "set": 0.01, "got": 0.018568665377176014, "n": 2585, "rep": 4}
+{"kind": "loss", "set": 0.02, "got": 0.029638183217859892, "n": 2598, "rep": 0}
+{"kind": "loss", "set": 0.02, "got": 0.015842349304482226, "n": 2588, "rep": 1}
+{"kind": "loss", "set": 0.02, "got": 0.020046260601387818, "n": 2594, "rep": 2}
+{"kind": "loss", "set": 0.02, "got": 0.029695333590435788, "n": 2593, "rep": 3}
+{"kind": "loss", "set": 0.02, "got": 0.022075910147172733, "n": 2582, "rep": 4}
+{"kind": "loss", "set": 0.05, "got": 0.0550561797752809, "n": 2670, "rep": 0}
+{"kind": "loss", "set": 0.05, "got": 0.06689088191330343, "n": 2676, "rep": 1}
+{"kind": "loss", "set": 0.05, "got": 0.05496588324488249, "n": 2638, "rep": 2}
+{"kind": "loss", "set": 0.05, "got": 0.068810770381451, "n": 2674, "rep": 3}
+{"kind": "loss", "set": 0.05, "got": 0.0525328330206379, "n": 2665, "rep": 4}
+{"kind": "loss", "set": 0.1, "got": 0.1026287360460929, "n": 2777, "rep": 0}
+{"kind": "loss", "set": 0.1, "got": 0.08272594752186589, "n": 2744, "rep": 1}
+{"kind": "loss", "set": 0.1, "got": 0.10982658959537572, "n": 2768, "rep": 2}
+{"kind": "loss", "set": 0.1, "got": 0.1111111111111111, "n": 2790, "rep": 3}
+{"kind": "loss", "set": 0.1, "got": 0.10444524756053487, "n": 2767, "rep": 4}
+{"kind": "loss", "set": 0.2, "got": 0.19406007424907187, "n": 2963, "rep": 0}
+{"kind": "loss", "set": 0.2, "got": 0.21756487025948104, "n": 3006, "rep": 1}
+{"kind": "loss", "set": 0.2, "got": 0.19872440416247064, "n": 2979, "rep": 2}
+{"kind": "loss", "set": 0.2, "got": 0.18446931163106137, "n": 2949, "rep": 3}
+{"kind": "loss", "set": 0.2, "got": 0.1919020074855393, "n": 2939, "rep": 4}
+{"kind": "rate", "set": 5, "got": 4.956542734668882, "rep": 0}
+{"kind": "rate", "set": 5, "got": 4.962397573072645, "rep": 1}
+{"kind": "rate", "set": 5, "got": 4.962736213868948, "rep": 2}
+{"kind": "rate", "set": 5, "got": 4.959857537878996, "rep": 3}
+{"kind": "rate", "set": 5, "got": 4.965000543613417, "rep": 4}
+{"kind": "rate", "set": 10, "got": 10.000444443666764, "rep": 0}
+{"kind": "rate", "set": 10, "got": 10.001633016218944, "rep": 1}
+{"kind": "rate", "set": 10, "got": 10.003350582852436, "rep": 2}
+{"kind": "rate", "set": 10, "got": 10.009102853040517, "rep": 3}
+{"kind": "rate", "set": 10, "got": 10.000599433313045, "rep": 4}
+{"kind": "rate", "set": 20, "got": 20.069002493298086, "rep": 0}
+{"kind": "rate", "set": 20, "got": 20.07913111830652, "rep": 1}
+{"kind": "rate", "set": 20, "got": 20.067467610223463, "rep": 2}
+{"kind": "rate", "set": 20, "got": 20.06262875401853, "rep": 3}
+{"kind": "rate", "set": 20, "got": 20.091643442202955, "rep": 4}
+{"kind": "rate", "set": 50, "got": 50.407216269352745, "rep": 0}
+{"kind": "rate", "set": 50, "got": 50.38555553889296, "rep": 1}
+{"kind": "rate", "set": 50, "got": 50.33475543635137, "rep": 2}
+{"kind": "rate", "set": 50, "got": 50.393854844958824, "rep": 3}
+{"kind": "rate", "set": 50, "got": 50.41432547235243, "rep": 4}
+{"kind": "rate", "set": 80, "got": 80.73714201304263, "rep": 0}
+{"kind": "rate", "set": 80, "got": 80.70093859821176, "rep": 1}
+{"kind": "rate", "set": 80, "got": 80.72296717076762, "rep": 2}
+{"kind": "rate", "set": 80, "got": 80.74037091832743, "rep": 3}
+{"kind": "rate", "set": 80, "got": 80.71666627933622, "rep": 4}

@@ -6,7 +6,7 @@ from dreambed.common import *
 from dreambed import topo
 from dreambed.cli import in_ns, start, order, fault_link, fault_printer
 
-OUT = f"{ROOT}/results"; os.makedirs(OUT, exist_ok=True)
+OUT = os.path.abspath(os.environ.get("DREAMBED_RESULTS", f"{ROOT}/results")); os.makedirs(OUT, exist_ok=True)
 
 
 class Log:

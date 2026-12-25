@@ -12,7 +12,7 @@ MTConnect, the OctoPrint API, BFT consensus with Ed25519 signatures, federated t
 What is **emulated**: the wide-area links (delay, rate, loss) and the machines' physics. No result in this repository comes
 from a physical printer; `docs/HARDWARE.md` shows how to attach one.
 
-## Quick start (Ubuntu 24.04, 2 cores, 8 GB RAM, root)
+## Quick start (Ubuntu 24.04, 2 cores, 8 GB RAM, root; see [requirements](docs/REQUIREMENTS.md))
 
 ```bash
 git clone https://github.com/petro-tshakwanda/dreambed.git && cd dreambed
@@ -26,6 +26,14 @@ sudo -E env PATH=$PATH dreambed fault link ntu-re down     # cut Crownpoint's te
 sudo -E env PATH=$PATH dreambed down
 ```
 
+## How it fits together
+
+![Network of the testbed](docs/network.png)
+
+![Code map](docs/code_map.png)
+
+Details: [network](docs/NETWORK.md), [code map and course of a run](docs/CODE_MAP.md), [algorithms](docs/ALGORITHMS.md).
+
 ![Dashboard during ten orders](docs/dashboard.png)
 
 Project page: <https://petro-tshakwanda.github.io/dreambed/>
@@ -38,6 +46,12 @@ Full walk-through: [docs/GUIDE.md](docs/GUIDE.md).
 |---|---|
 | [docs/GUIDE.md](docs/GUIDE.md) | Step by step: what to type, where, and what you should see |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Components, addressing, slices, interconnect and why it was chosen |
+| [docs/CODE_MAP.md](docs/CODE_MAP.md) | Every file and its links, start-up, life of an order, course of a full run |
+| [docs/NETWORK.md](docs/NETWORK.md) | Network diagram, links, addresses, ports, compared interconnects |
+| [docs/ALGORITHMS.md](docs/ALGORITHMS.md) | G-code, path agent, commands, consensus, inspection, audit, learning, with parameters |
+| [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) | Hardware, software, durations |
+| [docs/GLOSSARY.md](docs/GLOSSARY.md) | Terms and abbreviations |
+| [docs/REPRODUCE.md](docs/REPRODUCE.md) | Repeat the experiments and compare |
 | [docs/STATUS.md](docs/STATUS.md) | What is measured, what is a stand-in, what is open |
 | [docs/HARDWARE.md](docs/HARDWARE.md) | Attaching real printers and machines |
 | [docs/DISTRIBUTED_DEPLOYMENT.md](docs/DISTRIBUTED_DEPLOYMENT.md) | From one host to four real campuses |
@@ -45,8 +59,18 @@ Full walk-through: [docs/GUIDE.md](docs/GUIDE.md).
 
 ## Reproducing the paper
 
-`sudo -E env PATH=$PATH PYTHON=$(which python) experiments/run_all.sh` regenerates `results/*.jsonl` (about 4 h on two cores);
-`python experiments/analyze.py` rebuilds every number, table and figure of the paper from those files.
+`sudo bash scripts/reproduce.sh --quick` (1 h 46 min on a 16-core laptop) or `--full` (3 h 34 min) repeats all experiments, keeps your results apart from
+the published ones, and writes a comparison: [docs/REPRODUCE.md](docs/REPRODUCE.md).
+
+The published data were measured on a laptop with a 16-core Intel Core Ultra 9 185H, 32 GB of memory, Ubuntu 24.04 and Python 3.12, without a graphics
+processor (`results/`), and before that on a virtual machine with two cores (`results/two-core-vm/`). `experiments/analyze.py` and
+`experiments/machines.py` rebuild every number, table and figure of the paper from these files.
+
+## Known limitations
+
+* Link costs are flooded every 500 ms, so the fabric needs 0.2 to 0.6 s after a cut. `DREAMBED_SET=fabric.flood=immediate` removes this delay.
+* On a fast computer the central orderer of the ledger, a baseline, outruns the other campuses and their clients time out. The comparison in the paper
+  therefore uses the two-core machine. See [docs/ALGORITHMS.md](docs/ALGORITHMS.md#5-consensus-ledgerpy).
 
 ## Citing
 

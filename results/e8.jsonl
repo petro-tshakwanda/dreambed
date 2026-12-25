@@ -253,7 +253,7 @@
 {"kind": "supply", "policy": "twin", "age": 24, "seed": 37, "n": 1550, "mean": 39.66275747983756, "p95": 99.60348255084085, "late": 0.3329032258064516}
 {"kind": "supply", "policy": "twin", "age": 24, "seed": 38, "n": 1688, "mean": 66.3427464940916, "p95": 125.81719678457405, "late": 0.6741706161137441}
 {"kind": "supply", "policy": "twin", "age": 24, "seed": 39, "n": 1722, "mean": 65.63282238942628, "p95": 148.19767524792755, "late": 0.6190476190476191}
-{"kind": "verify", "hidden": 64, "n": 1152, "infer_ms": 6.980256500355608, "verify_ms": 3.113202499662293, "caught": 1.0}
-{"kind": "verify", "hidden": 256, "n": 1152, "infer_ms": 26.667625000300177, "verify_ms": 7.819786999789358, "caught": 1.0}
-{"kind": "verify", "hidden": 1024, "n": 1152, "infer_ms": 109.37932699926023, "verify_ms": 32.17029149982409, "caught": 1.0}
-{"kind": "verify", "hidden": 2048, "n": 1152, "infer_ms": 219.22823750082898, "verify_ms": 65.38018250012101, "caught": 1.0}
+{"kind": "verify", "hidden": 64, "n": 1152, "infer_ms": 4.297186496842187, "verify_ms": 2.2855455026729032, "caught": 1.0}
+{"kind": "verify", "hidden": 256, "n": 1152, "infer_ms": 16.371714998967946, "verify_ms": 4.958167002769187, "caught": 1.0}
+{"kind": "verify", "hidden": 1024, "n": 1152, "infer_ms": 64.63035550405039, "verify_ms": 21.465550489665475, "caught": 1.0}
+{"kind": "verify", "hidden": 2048, "n": 1152, "infer_ms": 130.80902950605378, "verify_ms": 43.012880996684544, "caught": 1.0}

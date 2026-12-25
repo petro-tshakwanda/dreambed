@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use DREAMBED, please cite the paper and this software."
 title: "DREAMBED: An Open Multi-Campus Testbed for Distributed Intelligent Additive Manufacturing"
-version: 1.0.0
+version: 1.2.0
 license: Apache-2.0
 repository-code: https://github.com/petro-tshakwanda/dreambed
 url: https://petro-tshakwanda.github.io/dreambed/

@@ -1,20 +1,21 @@
 """Rebuilds every number, table and figure of the paper from results/*.jsonl.
 
+DREAMBED_RESULTS selects another results folder, DREAMBED_PAPER another output folder (default: paper/).
 Writes paper/numbers.tex (LaTeX macros), paper/tables/*.tex, paper/figures/*.pdf and results/summary.json."""
 import collections, json, os, sys
 import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); FIG, TAB = f"{ROOT}/paper/figures", f"{ROOT}/paper/tables"; os.makedirs(FIG, exist_ok=True); os.makedirs(TAB, exist_ok=True)
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); RES = os.path.abspath(os.environ.get("DREAMBED_RESULTS", f"{ROOT}/results")); PAP = os.path.abspath(os.environ.get("DREAMBED_PAPER", f"{ROOT}/paper")); FIG, TAB = f"{PAP}/figures", f"{PAP}/tables"; os.makedirs(FIG, exist_ok=True); os.makedirs(TAB, exist_ok=True)
 plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans"], "font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7, "legend.frameon": False,
     "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42, "savefig.bbox": "tight", "savefig.pad_inches": .02, "lines.linewidth": 1.3, "axes.linewidth": .7})
 BLUE, ORANGE, GREEN, GREY = "#1F5FA8", "#C4570C", "#3B7A3B", "#7A7A7A"
 M, S = {}, {}; rng = np.random.default_rng(0)
-def rd(n): f = f"{ROOT}/results/{n}.jsonl"; return [json.loads(l) for l in open(f)] if os.path.exists(f) else []
+def rd(n): f = f"{RES}/{n}.jsonl"; return [json.loads(l) for l in open(f)] if os.path.exists(f) else []
 def ci(x, f=np.median, B=4000): x = np.asarray(x, float); b = f(x[rng.integers(0, len(x), (B, len(x)))], axis=1); return float(f(x)), float(np.percentile(b, 2.5)), float(np.percentile(b, 97.5))
 def mac(k, v): M[k] = v
 def g(x, d=1): return f"{x:.{d}f}"
-def save(f, n): f.savefig(f"{FIG}/{n}.pdf"); f.savefig(f"/tmp/{n}.png", dpi=200); plt.close(f)
+def save(f, n): f.savefig(f"{FIG}/{n}.pdf"); f.savefig(f"{FIG}/{n}.png", dpi=200); plt.close(f)
 def tab(n, s): open(f"{TAB}/{n}.tex", "w").write(s)
 def by(rows, *k): d = collections.OrderedDict(); [d.setdefault(tuple(r.get(x) for x in k), []).append(r) for r in rows]; return d
 def wilson(k, n, z=1.96): p = k / n; c = (p + z * z / 2 / n) / (1 + z * z / n); w = z * np.sqrt(p * (1 - p) / n + z * z / 4 / n / n) / (1 + z * z / n); return max(0, c - w), min(1, c + w)
@@ -28,7 +29,7 @@ def e0():
 NAMES = {"hub": "Hub and spoke", "mesh": "Static mesh", "ospf": "OSPF, default", "ospf-bfd": "OSPF + BFD", "ospf-tuned": "OSPF + BFD, tuned", "dream": "DREAM fabric"}; FN = {"cut": "Link cut", "gigapop": "GigaPoP lost", "double": "Two faults", "brownout": "Brownout", "slow": "Slow path"}
 def e1():
     R = rd("e1")
-    for f_ in sorted(os.listdir(f"{ROOT}/results")):               # a later run of single designs replaces their rows
+    for f_ in sorted(os.listdir(f"{RES}")):               # a later run of single designs replaces their rows
         if f_.startswith("e1-") and f_.endswith(".jsonl"): x = rd(f_[:-6]); R = [r for r in R if r["mode"] not in {y["mode"] for y in x}] + x
     ok = [r for r in R if all(r[k]["pre"][0] is not None and r[k]["pre"][0] < 15 for k in ("fwd", "rev"))]; print("e1: trials not started on the terrestrial path, rejected:", len(R) - len(ok)); d = by(ok, "mode", "fault"); o = {}
     if not d: return
@@ -51,6 +52,16 @@ def e1():
             t = np.array([(x, np.nan if y is None else y) for x, y in r["trace"]]); t = t[(t[:, 0] > -4) & (t[:, 0] < 30)]; col = BLUE if r["mode"] == "dream" else ORANGE; l = np.isnan(t[:, 1]); a.axvspan(0, 20, color="#EEEEEE", zorder=0); a.plot(t[~l, 0], t[~l, 1], ".", ms=1.3, color=col, rasterized=True); a.plot(t[l, 0], np.full(l.sum(), 37), "|", ms=5, mew=.6, color="#222222"); q = (t[:, 0] >= 0) & (t[:, 0] < 20); mac("Trace" + ("Dream" if r["mode"] == "dream" else "Tuned"), g(100 * l[q].mean()))
             a.set_ylim(0, 41); a.set_xlim(-4, 30); a.set_title(NAMES[r["mode"]] + f": {100 * l[q].mean():.1f}% lost in 20 s", loc="left", fontsize=8); a.set_yticks([0, 10, 20, 30])
         ax[1].set_xlabel("Time since the brownout began (s)"); f.supylabel("One-way delay (ms)", fontsize=8, x=.0); save(f, "brownout")
+
+
+def e1b():
+    d = by(rd("e1_flood") or rd("two-core-vm/e1_flood"), "flood", "fault")
+    for (fl, fa), v in d.items(): x = [max(np.inf if r[k] is None else r[k] for k in ("fwd", "rev")) for r in v]; mac(f"Flood{fl.title()}{fa.title()}", g(np.median(x), 2)); mac(f"FloodMax{fl.title()}{fa.title()}", g(max(x), 2)); mac("FloodN", str(len(x)))
+
+
+def e5b():
+    for (b, m, c), v in by(rd("e5_batch") or rd("two-core-vm/e5_batch"), "batch_ms", "mode", "clients").items():
+        if c in (4, 256): n = f"{'Batch' if b else 'NoBatch'}{m.title()}{'Low' if c == 4 else 'High'}"; mac(n + "Tps", g(np.median([r["tps"] for r in v]), 0)); mac(n + "Lat", g(np.median([r["lat"][0] for r in v]), 0)); mac(n + "Fail", str(sum(r["fail"] for r in v)))
 
 
 def e2():
@@ -100,7 +111,18 @@ def e4():
 
 
 def e5():
-    R = rd("e5"); L = by([r for r in R if r["kind"] == "load"], "mode", "clients")
+    """Load is compared only on a host where every design served its clients. On a fast host the central orderer outruns the followers at the
+    other campuses (their clients time out), so figure and comparison then come from the two-core machine, if its data are at hand."""
+    R = rd("e5"); L0 = by([r for r in R if r["kind"] == "load"], "mode", "clients")
+    if not L0: return
+    for (m, c), v in L0.items():
+        if m == "bft" and c in (4, 256): mac(f"HereBftTps{'Low' if c == 4 else 'High'}", g(np.median([r["tps"] for r in v]), 0)); mac(f"HereBftLat{'Low' if c == 4 else 'High'}", g(np.median([r["lat"][0] for r in v]), 0))
+    for x, z in (("UNM isolated", "Unm"), ("NTU isolated", "Ntu"), ("UNM node crash", "Crash")):
+        w = [r for r in R if r["kind"] == "fault" and r["mode"] == "bft" and r["fault"] == x]; mac(f"HereBft{z}", g(np.median([r["tps_after"] for r in w]), 0)); mac(f"HereRes{z}", g(max(max(y for y in r["resume"].values()) for r in w), 1))
+    for r_ in ("silent", "nil"): mac(f"HereByz{r_.title()}", g(np.median([r["tps"] for r in R if r["kind"] == "byz" and r["behaviour"] == r_]), 0))
+    failed = sum(r["fail"] for (m, c), v in L0.items() if m == "central" for r in v); mac("HereCentralFail", str(failed))
+    if failed and os.path.exists(f"{RES}/two-core-vm/e5.jsonl"): print(f"e5: {failed} requests to the central orderer failed here; comparison taken from two-core-vm"); R = rd("two-core-vm/e5")
+    L = by([r for r in R if r["kind"] == "load"], "mode", "clients")
     if not L: return
     f, (a, b) = plt.subplots(1, 2, figsize=(7.1, 2.0), gridspec_kw=dict(width_ratios=[1, 2.0], wspace=.3))
     for m, col, nm, mk in (("central", ORANGE, "central orderer", "s"), ("bft", BLUE, "one validator per campus", "o")):
@@ -153,7 +175,7 @@ def e9():
     a.set_xlabel("Width of the internal void (mm)"); a.set_ylabel("Layers flagged (%)"); a.set_ylim(-3, 106); a.legend(loc="lower center", bbox_to_anchor=(.45, 1.0), ncols=1); save(f, "voids")
 
 
-for f in (e0, e1, e2, e3, e4, e5, e6, e7, e8, e9):
+for f in (e0, e1, e1b, e5b, e2, e3, e4, e5, e6, e7, e8, e9):
     try: f()
     except Exception as e:
         if "--strict" in sys.argv: raise
@@ -162,13 +184,14 @@ for f in (e0, e1, e2, e3, e4, e5, e6, e7, e8, e9):
 def graphical():
     """Graphical abstract, which OJ-COMS requires."""
     from PIL import Image
-    im = Image.open("/tmp/map.png"); f, ax = plt.subplots(1, 3, figsize=(7.2, 2.9), gridspec_kw=dict(width_ratios=[1.25, 1, 1], wspace=.42)); ax[0].imshow(im); ax[0].axis("off"); ax[0].set_title("Four campuses, one testbed", fontsize=9)
+    im = Image.open(f"{FIG}/map.png"); f, ax = plt.subplots(1, 3, figsize=(7.2, 2.9), gridspec_kw=dict(width_ratios=[1.25, 1, 1], wspace=.42)); ax[0].imshow(im); ax[0].axis("off"); ax[0].set_title("Four campuses, one testbed", fontsize=9)
     b = ax[1].bar([0, 1], [float(M["LossTunedBrownout"]), float(M["LossDreamBrownout"])], color=[ORANGE, BLUE], width=.62); ax[1].set_xticks([0, 1], ["OSPF + BFD", "slice-aware\nfabric"]); ax[1].set_ylabel("Packets lost (%)"); ax[1].set_title("A link loses 10% of packets", fontsize=9)
     c = ax[2].bar([0, 1], [float(M["FlCentralUnm"]), float(M["FlBftUnm"])], color=[ORANGE, BLUE], width=.62); ax[2].set_xticks([0, 1], ["central\norderer", "validator per\ncampus"]); ax[2].set_ylabel("Commits per second"); ax[2].set_title("The central campus is cut off", fontsize=9)
-    [a.bar_label(q, fontsize=8, fmt="%.3g") for a, q in ((ax[1], b), (ax[2], c))]; f.savefig(f"{ROOT}/paper/graphical_abstract.png", dpi=300); plt.close(f)
+    [a.bar_label(q, fontsize=8, fmt="%.3g") for a, q in ((ax[1], b), (ax[2], c))]; f.savefig(f"{PAP}/graphical_abstract.png", dpi=300); plt.close(f)
 
 
-if os.path.exists("/tmp/map.png") and {"LossTunedBrownout", "FlBftUnm"} <= set(M): graphical()
-json.dump(S, open(f"{ROOT}/results/summary.json", "w"), indent=1, default=str)
+if os.path.exists(f"{FIG}/map.png") and {"LossTunedBrownout", "FlBftUnm"} <= set(M): graphical()
+json.dump(S, open(f"{PAP if 'DREAMBED_PAPER' in os.environ else RES}/summary.json", "w"), indent=1, default=str)
 D = dict(zip("0123456789", "Zero One Two Three Four Five Six Seven Eight Nine".split()))
-open(f"{ROOT}/paper/numbers.tex", "w").write("% generated by experiments/analyze.py\n" + "".join(f"\\newcommand{{\\n{''.join(D.get(c, c) for c in k)}}}{{{v}}}\n" for k, v in M.items())); print(len(M), "macros")
+open(f"{PAP}/numbers.tex", "w").write("% generated by experiments/analyze.py\n" + "".join(f"\\newcommand{{\\n{''.join(D.get(c, c) for c in k)}}}{{{v}}}\n" for k, v in M.items())); print(len(M), "macros")
+json.dump(dict(numbers=M, details=S), open(f"{PAP}/numbers.json", "w"), indent=1, default=str)

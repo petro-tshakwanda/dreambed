@@ -1,0 +1,80 @@
+{"lifecycle": "on", "fault": "none", "rep": 0, "actions": 1.0, "started_after": [0.013372182846069336], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "none", "rep": 1, "actions": 1.0, "started_after": [0.012717247009277344], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "none", "rep": 2, "actions": 1.0, "started_after": [0.023488283157348633], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "none", "rep": 3, "actions": 1.0, "started_after": [0.015022516250610352], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "none", "rep": 4, "actions": 1.0, "started_after": [0.015164613723754883], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "none", "rep": 5, "actions": 1.0, "started_after": [0.011888980865478516], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "none", "rep": 6, "actions": 1.0, "started_after": [0.01417684555053711], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "none", "rep": 7, "actions": 1.0, "started_after": [0.012118339538574219], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "none", "rep": 8, "actions": 1.0, "started_after": [0.009740829467773438], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "none", "rep": 9, "actions": 1.0, "started_after": [0.014024019241333008], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "reply lost, 4 s", "rep": 0, "actions": 1.0, "started_after": [0.013460874557495117], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "reply lost, 4 s", "rep": 1, "actions": 1.0, "started_after": [0.026248693466186523], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "reply lost, 4 s", "rep": 2, "actions": 1.0, "started_after": [0.019611358642578125], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "reply lost, 4 s", "rep": 3, "actions": 1.0, "started_after": [0.020826101303100586], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "reply lost, 4 s", "rep": 4, "actions": 1.0, "started_after": [0.014504671096801758], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "reply lost, 4 s", "rep": 5, "actions": 1.0, "started_after": [0.01922130584716797], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "reply lost, 4 s", "rep": 6, "actions": 1.0, "started_after": [0.016479015350341797], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "reply lost, 4 s", "rep": 7, "actions": 1.0, "started_after": [0.018607378005981445], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "reply lost, 4 s", "rep": 8, "actions": 1.0, "started_after": [0.02330756187438965], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "reply lost, 4 s", "rep": 9, "actions": 1.0, "started_after": [0.019880056381225586], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "before dispatch, 4 s", "rep": 0, "actions": 1.0, "started_after": [5.053343057632446], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "before dispatch, 4 s", "rep": 1, "actions": 1.0, "started_after": [5.05684232711792], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "before dispatch, 4 s", "rep": 2, "actions": 1.0, "started_after": [4.293011426925659], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "before dispatch, 4 s", "rep": 3, "actions": 1.0, "started_after": [4.748441696166992], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "before dispatch, 4 s", "rep": 4, "actions": 1.0, "started_after": [4.286010503768921], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "before dispatch, 4 s", "rep": 5, "actions": 1.0, "started_after": [4.2733094692230225], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "before dispatch, 4 s", "rep": 6, "actions": 1.0, "started_after": [4.736868619918823], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "before dispatch, 4 s", "rep": 7, "actions": 1.0, "started_after": [4.747440576553345], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "before dispatch, 4 s", "rep": 8, "actions": 1.0, "started_after": [5.094037294387817], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "before dispatch, 4 s", "rep": 9, "actions": 1.0, "started_after": [5.0427632331848145], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "on", "fault": "before dispatch, 20 s", "rep": 0, "actions": 0.0, "started_after": [], "stale": 0, "outcome": "EXPIRED", "truthful": true}
+{"lifecycle": "on", "fault": "before dispatch, 20 s", "rep": 1, "actions": 0.0, "started_after": [], "stale": 0, "outcome": "EXPIRED", "truthful": true}
+{"lifecycle": "on", "fault": "before dispatch, 20 s", "rep": 2, "actions": 0.0, "started_after": [], "stale": 0, "outcome": "EXPIRED", "truthful": true}
+{"lifecycle": "on", "fault": "before dispatch, 20 s", "rep": 3, "actions": 0.0, "started_after": [], "stale": 0, "outcome": "EXPIRED", "truthful": true}
+{"lifecycle": "on", "fault": "before dispatch, 20 s", "rep": 4, "actions": 0.0, "started_after": [], "stale": 0, "outcome": "EXPIRED", "truthful": true}
+{"lifecycle": "on", "fault": "before dispatch, 20 s", "rep": 5, "actions": 0.0, "started_after": [], "stale": 0, "outcome": "EXPIRED", "truthful": true}
+{"lifecycle": "on", "fault": "before dispatch, 20 s", "rep": 6, "actions": 0.0, "started_after": [], "stale": 0, "outcome": "EXPIRED", "truthful": true}
+{"lifecycle": "on", "fault": "before dispatch, 20 s", "rep": 7, "actions": 0.0, "started_after": [], "stale": 0, "outcome": "EXPIRED", "truthful": true}
+{"lifecycle": "on", "fault": "before dispatch, 20 s", "rep": 8, "actions": 0.0, "started_after": [], "stale": 0, "outcome": "EXPIRED", "truthful": true}
+{"lifecycle": "on", "fault": "before dispatch, 20 s", "rep": 9, "actions": 0.0, "started_after": [], "stale": 0, "outcome": "EXPIRED", "truthful": true}
+{"lifecycle": "off", "fault": "none", "rep": 0, "actions": 1.0, "started_after": [0.015287160873413086], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "none", "rep": 1, "actions": 1.0, "started_after": [0.011132001876831055], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "none", "rep": 2, "actions": 1.0, "started_after": [0.014963150024414062], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "none", "rep": 3, "actions": 1.0, "started_after": [0.010929584503173828], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "none", "rep": 4, "actions": 1.0, "started_after": [0.011723041534423828], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "none", "rep": 5, "actions": 1.0, "started_after": [0.014263391494750977], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "none", "rep": 6, "actions": 1.0, "started_after": [0.01320791244506836], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "none", "rep": 7, "actions": 1.0, "started_after": [0.011687040328979492], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "none", "rep": 8, "actions": 1.0, "started_after": [0.012792348861694336], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "none", "rep": 9, "actions": 1.0, "started_after": [0.015109062194824219], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "reply lost, 4 s", "rep": 0, "actions": 2.0, "started_after": [0.0181429386138916, 4.907005310058594], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "reply lost, 4 s", "rep": 1, "actions": 2.0, "started_after": [0.020483970642089844, 4.855041980743408], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "reply lost, 4 s", "rep": 2, "actions": 2.0, "started_after": [0.020037174224853516, 4.830562353134155], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "reply lost, 4 s", "rep": 3, "actions": 2.0, "started_after": [0.013766288757324219, 4.840438604354858], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "reply lost, 4 s", "rep": 4, "actions": 2.0, "started_after": [0.02059459686279297, 4.837785959243774], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "reply lost, 4 s", "rep": 5, "actions": 2.0, "started_after": [0.023537397384643555, 4.8506693840026855], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "reply lost, 4 s", "rep": 6, "actions": 2.0, "started_after": [0.01678466796875, 4.863104343414307], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "reply lost, 4 s", "rep": 7, "actions": 2.0, "started_after": [0.019232988357543945, 4.898411273956299], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "reply lost, 4 s", "rep": 8, "actions": 2.0, "started_after": [0.015110969543457031, 4.830793857574463], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "reply lost, 4 s", "rep": 9, "actions": 2.0, "started_after": [0.014806985855102539, 4.833376884460449], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "before dispatch, 4 s", "rep": 0, "actions": 1.0, "started_after": [4.306591510772705], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "before dispatch, 4 s", "rep": 1, "actions": 1.0, "started_after": [4.295846223831177], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "before dispatch, 4 s", "rep": 2, "actions": 1.0, "started_after": [5.230890989303589], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "before dispatch, 4 s", "rep": 3, "actions": 1.0, "started_after": [5.078199625015259], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "before dispatch, 4 s", "rep": 4, "actions": 1.0, "started_after": [4.243967533111572], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "before dispatch, 4 s", "rep": 5, "actions": 1.0, "started_after": [4.284515380859375], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "before dispatch, 4 s", "rep": 6, "actions": 1.0, "started_after": [4.297847509384155], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "before dispatch, 4 s", "rep": 7, "actions": 1.0, "started_after": [5.15439248085022], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "before dispatch, 4 s", "rep": 8, "actions": 1.0, "started_after": [5.238698482513428], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "before dispatch, 4 s", "rep": 9, "actions": 1.0, "started_after": [5.155884265899658], "stale": 0, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "before dispatch, 20 s", "rep": 0, "actions": 1.0, "started_after": [21.481223344802856], "stale": 1, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "before dispatch, 20 s", "rep": 1, "actions": 1.0, "started_after": [21.29716181755066], "stale": 1, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "before dispatch, 20 s", "rep": 2, "actions": 1.0, "started_after": [20.99497079849243], "stale": 1, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "before dispatch, 20 s", "rep": 3, "actions": 1.0, "started_after": [20.445518732070923], "stale": 1, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "before dispatch, 20 s", "rep": 4, "actions": 1.0, "started_after": [20.93148899078369], "stale": 1, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "before dispatch, 20 s", "rep": 5, "actions": 1.0, "started_after": [21.385416746139526], "stale": 1, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "before dispatch, 20 s", "rep": 6, "actions": 1.0, "started_after": [21.00918698310852], "stale": 1, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "before dispatch, 20 s", "rep": 7, "actions": 1.0, "started_after": [21.326698780059814], "stale": 1, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "before dispatch, 20 s", "rep": 8, "actions": 1.0, "started_after": [20.369657516479492], "stale": 1, "outcome": "SUCCEEDED", "truthful": true}
+{"lifecycle": "off", "fault": "before dispatch, 20 s", "rep": 9, "actions": 1.0, "started_after": [20.891080379486084], "stale": 1, "outcome": "SUCCEEDED", "truthful": true}

@@ -13,3 +13,7 @@ src/dreamlink/dreamlink
 # the manuscript stays private until publication
 paper/
 results/*.log
+
+# local reproduction runs
+runs/
+*.egg-info/

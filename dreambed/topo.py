@@ -33,6 +33,16 @@ def stop(cfg, name, sig=signal.SIGKILL):
     os.unlink(f)
 
 
+def free_port(p):
+    """First free TCP port from p on. The controllers live on the host, where other software may own ports such as 6653 (OpenFlow)."""
+    for q in range(p, p + 10):
+        with socket.socket() as s:
+            s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            try: s.bind(("127.0.0.1", q)); return q
+            except OSError: pass
+    raise RuntimeError(f"no free TCP port between {p} and {p + 9}")
+
+
 def ensure_ovs(cfg):
     if subprocess.run("ovs-vsctl --timeout=3 show", shell=True, capture_output=True).returncode == 0: return
     os.makedirs("/var/run/openvswitch", exist_ok=True); os.makedirs("/etc/openvswitch", exist_ok=True)
@@ -66,7 +76,7 @@ def up(cfg, qos="htb"):
     S, U = sites(cfg), cfg["underlays"]
     # ---- campus LANs
     for s in S:
-        c = 6650 + sid(cfg, s)
+        c = free_port(26650 + 10 * sid(cfg, s)); open(f"{d}/ofp-{s}", "w").write(str(c))      # the controller reads its port from this file
         sh(f"ovs-vsctl --may-exist add-br br-{s} -- set bridge br-{s} datapath_type=netdev protocols=OpenFlow13 fail_mode=secure "
            f"other-config:datapath-id={sid(cfg, s):016x} -- set-controller br-{s} tcp:127.0.0.1:{c} -- set controller br-{s} inactivity_probe=5000 max_backoff=1000")
         for n, ip, of, role in hosts(cfg, s):

@@ -34,20 +34,25 @@ pre{background:#10151b;color:#e8edf3;padding:16px 18px;border-radius:6px;overflo
 <p class="note"><strong>What is real and what is not.</strong> Routing, encryption, switching, protocols, consensus and learning run as they would in the field. Wide-area links and machine physics are emulated, with link values assumed from distances and published measurements. No result here comes from a physical machine or a campus network.</p>
 <h2>Architecture</h2>
 <figure><img src="architecture.png" alt="Architecture: cloud tier, two underlays, and per campus a gateway, a switch with controller, an edge node and machines"><figcaption>Safety functions run at the campus edge and do not depend on the cloud.</figcaption></figure>
+<h2>Network</h2>
+<figure><img src="network.png" alt="Network diagram with the namespaces, addresses and tunnels of the four campuses"><figcaption>Every box is a network namespace on one computer. <a href="https://github.com/petro-tshakwanda/dreambed/blob/main/docs/NETWORK.md">Links, ports and compared interconnects</a></figcaption></figure>
+<h2>How the code runs</h2>
+<figure><img src="code_map.png" alt="Code map: scripts start experiments, which start the network, edge, cloud and ledger services"><figcaption><a href="https://github.com/petro-tshakwanda/dreambed/blob/main/docs/CODE_MAP.md">Every file and its links, step by step</a></figcaption></figure>
+<figure><img src="pipeline.png" alt="Course of a full run: preflight, training, smoke test, experiments, analysis, comparison, with minutes per experiment"></figure>
 <h2>Selected results</h2>
 <div class="t"><table>
 <tr><th>Situation</th><th>Established method</th><th>DREAMBED</th></tr>
-<tr><td>A link is cut</td><td>0.19 s outage (OSPF with BFD)</td><td>0.19 s, no advantage</td></tr>
-<tr><td>A link loses 10% of its packets</td><td>10.1% lost (tuned OSPF with BFD)</td><td>1.3% lost</td></tr>
-<tr><td>Command delay on a saturated link, 99th percentile</td><td>37.6 ms (one queue)</td><td>9.3 ms (slices)</td></tr>
+<tr><td>A link is cut</td><td>0.19 s outage (OSPF with BFD)</td><td>0.36 s, slower</td></tr>
+<tr><td>A link loses 10% of its packets</td><td>10.3% lost (tuned OSPF with BFD)</td><td>1.4% lost</td></tr>
+<tr><td>Command delay on a saturated link, 99th percentile</td><td>103.2 ms (one queue)</td><td>4.0 ms (slices)</td></tr>
 <tr><td>The central campus is cut off</td><td>Central ledger stops</td><td>Campus ledger continues at a lower rate</td></tr>
 </table></div>
-<p>Medians of repeated trials on one two-core virtual machine. Raw data and the analysis script are in the repository.</p>
+<p>Medians of repeated trials on a laptop with 16 cores. A second computer with two cores gave the same ranking in every row except the first, where both methods needed 0.19 s. Raw data of both are in the repository.</p>
 <h2>Try it</h2>
 <p>You need Ubuntu 24.04, two processor cores, 8 GB of memory and root access. A virtual machine is fine.</p>
 <pre>git clone https://github.com/petro-tshakwanda/dreambed.git
 cd dreambed
-sudo scripts/setup_host.sh
+sudo bash scripts/setup_host.sh
 source .venv/bin/activate
 sudo -E env PATH=$PATH dreambed up
 sudo -E env PATH=$PATH dreambed order --finish

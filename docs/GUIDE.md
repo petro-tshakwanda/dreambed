@@ -111,6 +111,8 @@ python experiments/analyze.py                    # paper/numbers.tex, paper/tabl
 # with the LaTeX sources of the paper in paper/:  cd paper && latexmk -pdf main.tex
 ```
 
+To repeat everything on your own computer and compare it with the published numbers automatically, see [REPRODUCE.md](REPRODUCE.md).
+
 ## 10. Stop
 
 ```bash

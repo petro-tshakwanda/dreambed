@@ -1,5 +1,7 @@
 # Architecture
 
+See also the [network diagram](NETWORK.md), the [code map](CODE_MAP.md), and the [algorithms](ALGORITHMS.md).
+
 ```
             Albuquerque GigaPoP (u1: terrestrial R&E)          LEO ground segment (u2: non-terrestrial)
                  |        |        |        |                       |        |        |        |
@@ -38,7 +40,7 @@ Every slice may borrow up to 100 %; priorities order the borrowing. Devices do n
 | Static full mesh | no | no | no | yes |
 | OSPF over the tunnels | 40 s | no | no | yes |
 | OSPF with BFD | 0.2 s | flaps | no | yes |
-| **DREAM fabric** (`pathd.py`) | 0.2 s | yes | yes | yes |
+| **DREAM fabric** (`pathd.py`) | 0.2 to 0.6 s | yes | yes | yes |
 
 All four campuses already peer at the Albuquerque GigaPoP, so the terrestrial underlay needs no construction. The second underlay is
 there because Crownpoint and Las Cruces depend on long single routes. Encryption sits *below* VXLAN: the slice mark is copied to the

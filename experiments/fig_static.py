@@ -1,11 +1,11 @@
-"""Figures that carry no measurement: the campus map and the architecture."""
+"""Figures that carry no measurement: the campus map, the architecture and the compared interconnects."""
 import glob, os, sys
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, Polygon
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from dreambed.common import *
-OUT = f"{ROOT}/paper/figures"; cfg = load()
+OUT = os.path.abspath(os.environ.get("DREAMBED_PAPER", f"{ROOT}/paper")) + "/figures"; os.makedirs(OUT, exist_ok=True); cfg = load()
 plt.rcParams.update({"font.family": "sans-serif", "font.sans-serif": ["Arial", "Liberation Sans", "DejaVu Sans"], "font.size": 8, "pdf.fonttype": 42, "savefig.bbox": "tight", "savefig.pad_inches": .02})
 BLUE, ORANGE, INK, GREY, PALE = "#1F5FA8", "#B8530A", "#222222", "#6B6B6B", "#EEF3F9"
 
@@ -25,7 +25,7 @@ for s, t, xy in (("nmsu", "", (-106.85, 33.2)), ("ntu", "", (-107.5, 35.15)), ("
     if s != "nmt": ax.text(*xy, f"{d:.1f} ms", fontsize=7, color=BLUE, ha="right", va="center", bbox=dict(fc="#F7F5EF", ec="none", pad=.5))
 ax.text(-107.0, 34.62, f"{2 * link_params(cfg, 're', 'nmt')['delay_ms']:.1f} ms", fontsize=7, color=BLUE, ha="right", va="center", bbox=dict(fc="#F7F5EF", ec="none", pad=.5))
 ax.plot([], [], color=BLUE, lw=2, label="terrestrial, via Albuquerque GigaPoP"); ax.plot([], [], color=ORANGE, lw=.9, ls=(0, (4, 2)), label="non-terrestrial backup (22 ms)")
-ax.legend(loc="upper center", bbox_to_anchor=(.5, -.005), frameon=False, fontsize=7, handlelength=2.4); ax.set_aspect(1.2); ax.set_xlim(-109.25, -102.9); ax.set_ylim(31.2, 37.15); ax.axis("off"); f.savefig(f"{OUT}/map.pdf"); f.savefig("/tmp/map.png", dpi=200)
+ax.legend(loc="upper center", bbox_to_anchor=(.5, -.005), frameon=False, fontsize=7, handlelength=2.4); ax.set_aspect(1.2); ax.set_xlim(-109.25, -102.9); ax.set_ylim(31.2, 37.15); ax.axis("off"); f.savefig(f"{OUT}/map.pdf"); f.savefig(f"{OUT}/map.png", dpi=200)
 
 # ---------------------------------------------------------- architecture
 f, ax = plt.subplots(figsize=(7.16, 4.55)); ax.set_xlim(0, 100); ax.set_ylim(0, 63.5); ax.axis("off")
@@ -40,4 +40,17 @@ for i, s in enumerate(("ntu", "unm", "nmt", "nmsu")):
     box(x + 1, 11.2, W - 2, 13.2, "Edge node\ntwins, command journal,\nlayer inspection,\nenergy supervision,\nbroker, ledger validator", fc="#E6F0E6", ec="#3B7A3B"); box(x + 1, .9, W - 2, 9.1, dev[s], fc="#F4F0E4", ec="#8A7A3A")
     ax.plot([x + 1.8, x + 1.8], [39.8, 45.2], color=BLUE, lw=1.6); ax.annotate("", (x + W - 1.8, 45.2), (x + W - 1.8, 39.8), arrowprops=dict(arrowstyle="-", color=ORANGE, lw=1.1, ls=(0, (3, 1.5)))); [ax.plot([x + 12, x + 12], [a, b], color=GREY, lw=.9) for a, b in ((31.2, 32.4), (24.4, 25.6), (10, 11.2))]
 for i, (a, c) in enumerate(((28, BLUE), (79, ORANGE))): ax.plot([a, a], [50.2, 52.5], color=c, lw=1.4 if i == 0 else 1, ls="-" if i == 0 else (0, (3, 1.5)))
-f.savefig(f"{OUT}/architecture.pdf"); f.savefig("/tmp/arch.png", dpi=170)
+f.savefig(f"{OUT}/architecture.pdf"); f.savefig(f"{OUT}/architecture.png", dpi=170)
+
+# -------------------------------------------------- compared interconnects
+f, ax = plt.subplots(1, 4, figsize=(3.5, 1.3), gridspec_kw=dict(wspace=.1)); P = dict(UNM=(.52, .55), NTU=(.1, .92), NMT=(.92, .82), NMSU=(.52, .05)); LAB = dict(UNM=(.6, .43, "left"), NTU=(.1, 1.04, "center"), NMT=(.9, .94, "center"), NMSU=(.52, -.18, "center"))
+E6 = [("UNM", "NTU"), ("UNM", "NMT"), ("UNM", "NMSU"), ("NTU", "NMT"), ("NTU", "NMSU"), ("NMT", "NMSU")]
+def topo_(a, t, solid=(), dash=(), faint=()):
+    a.set_xlim(-.1, 1.12); a.set_ylim(-.2, 1.2); a.axis("off"); a.set_title(t, fontsize=7, pad=2)
+    for E, c, lw in ((faint, "#C9CED4", .7), (solid, BLUE, 1.2)): [a.plot([P[x][0], P[y][0]], [P[x][1], P[y][1]], color=c, lw=lw, zorder=2) for x, y in E]
+    for x, y in dash: a.plot([P[x][0] + .05, P[y][0] + .05], [P[x][1] - .05, P[y][1] - .05], color=ORANGE, lw=.8, ls=(0, (3, 2)), zorder=1)
+    for n, (x, y) in P.items(): a.plot(x, y, "o", ms=4.5, color=INK, zorder=4); q = LAB[n]; a.text(q[0], q[1], n, ha=q[2], va="center" if n != "NTU" else "bottom", fontsize=5.5, zorder=5)
+topo_(ax[0], "(a) Hub", E6[:3]); topo_(ax[1], "(b) Mesh", E6); topo_(ax[2], "(c) OSPF", E6, E6); topo_(ax[3], "(d) Fabric", faint=E6)
+ax[3].plot([P["NTU"][0], P["NMSU"][0]], [P["NTU"][1], P["NMSU"][1]], color=ORANGE, lw=1.4, ls=(0, (3, 1.5)), zorder=3); ax[3].plot(*zip(P["NTU"], P["UNM"], P["NMSU"]), color=BLUE, lw=1.4, zorder=3)
+ax[3].text(.2, .36, "control", fontsize=5.5, color=ORANGE, ha="right"); ax[3].text(.6, .24, "media", fontsize=5.5, color=BLUE)
+f.savefig(f"{OUT}/topologies.pdf"); f.savefig(f"{OUT}/topologies.png", dpi=300)

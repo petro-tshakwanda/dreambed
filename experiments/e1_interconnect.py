@@ -14,7 +14,7 @@ for m in modes:
     cfg = load(); cfg["fabric"]["mode"] = m; os.environ["DREAMBED_SET"] = f"fabric.mode={m}"; start(cfg, net_only=True); time.sleep(60 if m == "ospf" else 12)
     for f, inject in FAULTS.items():
         if m == "ospf" and f in ("brownout", "slow"): continue              # hello packets still pass: same (absent) reaction as ospf-bfd
-        n = 3 if m in ("hub", "mesh", "ospf") else reps; T = 60 if m == "ospf" else 12
+        n = min(3, reps) if m in ("hub", "mesh", "ospf") else reps; T = 60 if m == "ospf" else 12
         for rep in range(n):
             settled(cfg)
             A = Flow(cfg, "edge-ntu", "edge-nmsu", edge_ip(cfg, "nmsu")); B = Flow(cfg, "edge-nmsu", "edge-ntu", edge_ip(cfg, "ntu")); time.sleep(2); t0 = time.time(); inject(cfg); time.sleep(T); A.stop(); B.stop()

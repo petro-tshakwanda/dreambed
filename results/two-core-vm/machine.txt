@@ -1,0 +1,3 @@
+Virtual machine, 2 processor cores (Intel Xeon, 2.1 GHz), 16 GB of memory, no GPU
+Ubuntu 24.04, kernel 6.18, Python 3.13
+Data of release 1.0.0. e4_repeat.jsonl: the clean orders of a second run on the same machine. e1_flood, e5_batch: follow-up experiments of release 1.2.0.

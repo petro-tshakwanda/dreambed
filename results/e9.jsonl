@@ -1,26 +1,26 @@
-{"train": "narrow", "kind": "model", "macro_f1": 0.9144, "thresholds": [2, 2]}
+{"train": "narrow", "kind": "model", "macro_f1": 0.9188, "thresholds": [2, 2]}
 {"train": "narrow", "kind": "void", "width": 0, "detected": 0.0}
-{"train": "narrow", "kind": "void", "width": 2, "detected": 0.01}
-{"train": "narrow", "kind": "void", "width": 3, "detected": 0.92}
+{"train": "narrow", "kind": "void", "width": 2, "detected": 0.02}
+{"train": "narrow", "kind": "void", "width": 3, "detected": 0.99}
 {"train": "narrow", "kind": "void", "width": 4, "detected": 1.0}
 {"train": "narrow", "kind": "void", "width": 5, "detected": 1.0}
 {"train": "narrow", "kind": "void", "width": 6, "detected": 1.0}
 {"train": "narrow", "kind": "void", "width": 7, "detected": 1.0}
-{"train": "narrow", "kind": "void", "width": 8, "detected": 0.075}
-{"train": "narrow", "kind": "void", "width": 9, "detected": 0.935}
+{"train": "narrow", "kind": "void", "width": 8, "detected": 0.16}
+{"train": "narrow", "kind": "void", "width": 9, "detected": 0.815}
 {"train": "narrow", "kind": "void", "width": 10, "detected": 1.0}
 {"train": "narrow", "kind": "void", "width": 12, "detected": 1.0}
 {"train": "narrow", "kind": "void", "width": 14, "detected": 1.0}
-{"train": "wide", "kind": "model", "macro_f1": 0.9164, "thresholds": [2, 2]}
-{"train": "wide", "kind": "void", "width": 0, "detected": 0.015}
-{"train": "wide", "kind": "void", "width": 2, "detected": 0.03}
-{"train": "wide", "kind": "void", "width": 3, "detected": 0.925}
+{"train": "wide", "kind": "model", "macro_f1": 0.92, "thresholds": [2, 2]}
+{"train": "wide", "kind": "void", "width": 0, "detected": 0.02}
+{"train": "wide", "kind": "void", "width": 2, "detected": 0.04}
+{"train": "wide", "kind": "void", "width": 3, "detected": 0.865}
 {"train": "wide", "kind": "void", "width": 4, "detected": 1.0}
 {"train": "wide", "kind": "void", "width": 5, "detected": 1.0}
 {"train": "wide", "kind": "void", "width": 6, "detected": 1.0}
 {"train": "wide", "kind": "void", "width": 7, "detected": 1.0}
-{"train": "wide", "kind": "void", "width": 8, "detected": 0.975}
-{"train": "wide", "kind": "void", "width": 9, "detected": 0.89}
+{"train": "wide", "kind": "void", "width": 8, "detected": 0.98}
+{"train": "wide", "kind": "void", "width": 9, "detected": 0.86}
 {"train": "wide", "kind": "void", "width": 10, "detected": 1.0}
 {"train": "wide", "kind": "void", "width": 12, "detected": 1.0}
 {"train": "wide", "kind": "void", "width": 14, "detected": 1.0}
