@@ -3,14 +3,45 @@ message: "If you use DREAMBED, please cite the paper and this software."
 title: "DREAMBED: An Open Multi-Campus Testbed for Distributed Intelligent Additive Manufacturing"
 version: 1.2.0
 license: Apache-2.0
-repository-code: https://github.com/petro-tshakwanda/dreambed
-url: https://petro-tshakwanda.github.io/dreambed/
+repository-code: "https://github.com/petro-tshakwanda/dreambed"
+url: "https://petro-tshakwanda.github.io/dreambed/"
+contact:
+  - family-names: Tshakwanda
+    given-names: "Petro M."
+    email: pmushidi@unm.edu
+    affiliation: "Department of Electrical and Computer Engineering, The University of New Mexico, Albuquerque, NM 87131 USA"
 authors:
-  - {family-names: Tshakwanda, given-names: Petro M., affiliation: University of New Mexico}
-  - {family-names: Tsegaye, given-names: Henok B., affiliation: University of New Mexico}
-  - {family-names: Karukutla, given-names: Ashok, affiliation: University of New Mexico}
-  - {family-names: Almaayn, given-names: Raddad, affiliation: University of New Mexico}
-  - {family-names: Ali, given-names: Abid M., affiliation: University of New Mexico}
-  - {family-names: Kumar, given-names: Harsh, affiliation: University of New Mexico}
-  - {family-names: Devetsikiotis, given-names: Michael, affiliation: University of New Mexico}
-  - {family-names: Sacchi, given-names: Claudio, affiliation: University of New Mexico}
+  - family-names: Tshakwanda
+    given-names: "Petro M."
+    email: pmushidi@unm.edu
+    affiliation: "Department of Electrical and Computer Engineering, The University of New Mexico, Albuquerque, NM 87131 USA"
+  - family-names: Tsegaye
+    given-names: "Henok B."
+    affiliation: "Department of Electrical and Computer Engineering, The University of New Mexico, Albuquerque, NM 87131 USA"
+  - family-names: Almaayn
+    given-names: "Raddad"
+    affiliation: "Department of Electrical and Computer Engineering, The University of New Mexico, Albuquerque, NM 87131 USA"
+  - family-names: Karukutla
+    given-names: "Ashok"
+    affiliation: "Department of Electrical and Computer Engineering, The University of New Mexico, Albuquerque, NM 87131 USA"
+  - family-names: Ali
+    given-names: "Abid M."
+    affiliation: "Department of Electrical and Computer Engineering, The University of New Mexico, Albuquerque, NM 87131 USA"
+  - family-names: Chen
+    given-names: "Yie-Sheng"
+    affiliation: "Department of Electrical and Computer Engineering, The University of New Mexico, Albuquerque, NM 87131 USA"
+  - family-names: Li
+    given-names: "Zhirun"
+    affiliation: "Department of Electrical and Computer Engineering, The University of New Mexico, Albuquerque, NM 87131 USA"
+  - family-names: Zhang
+    given-names: "Jin"
+    affiliation: "Department of Electrical and Computer Engineering, The University of New Mexico, Albuquerque, NM 87131 USA"
+  - family-names: Kumar
+    given-names: "Harsh"
+    affiliation: "Department of Electrical and Computer Engineering, The University of New Mexico, Albuquerque, NM 87131 USA"
+  - family-names: Devetsikiotis
+    given-names: "Michael"
+    affiliation: "Department of Electrical and Computer Engineering, The University of New Mexico, Albuquerque, NM 87131 USA"
+  - family-names: Sacchi
+    given-names: "Claudio"
+    affiliation: "Department of Information Engineering and Computer Science, University of Trento, 38123 Trento, Italy; Department of Electrical and Computer Engineering, The University of New Mexico, Albuquerque, NM 87131 USA"
